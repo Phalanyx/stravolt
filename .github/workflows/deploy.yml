@@ -19,6 +19,7 @@ jobs:
             cd /home/ubuntu/stravolt
             git pull origin main
             bundle install --without development test
+            npm ci
             RAILS_ENV=production bundle exec rails db:migrate
             RAILS_ENV=production bundle exec rails assets:precompile
             sudo systemctl restart stravolt

@@ -5,6 +5,10 @@ Rails.application.routes.draw do
   # Root path
   root "home#index"
 
+  # Legal
+  get "privacy", to: "legal#privacy", as: :privacy
+  get "terms", to: "legal#terms", as: :terms
+
   # Public key hosting for Tesla partner verification
   get "/.well-known/appspecific/com.tesla.3p.public-key.pem",
       to: "well_known#public_key"

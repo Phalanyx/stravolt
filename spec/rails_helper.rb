@@ -7,6 +7,17 @@ require "rspec/rails"
 Dir[Rails.root.join("spec/support/**/*.rb")].sort.each { |f| require f }
 
 RSpec.configure do |config|
+
+  # Ensure that if we are running js tests, we are using latest webpack assets
+
+  # This will use the defaults of :js and :server_rendering meta tags
+
+  # Requires config.build_test_command in config/initializers/react_on_rails.rb.
+
+  # This is the default setup for React on Rails generated apps.
+
+  ReactOnRails::TestHelper.configure_rspec_to_compile_assets(config)
+
   config.fixture_paths = [ Rails.root.join("spec/fixtures") ]
   config.use_transactional_fixtures = true
   config.infer_spec_type_from_file_location!

@@ -17,6 +17,8 @@ RUN apt-get update -qq && \
       libyaml-dev \
       pkg-config \
       postgresql-client && \
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install --no-install-recommends -y nodejs && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 ENV RAILS_ENV="development" \
@@ -26,10 +28,15 @@ ENV RAILS_ENV="development" \
 COPY Gemfile Gemfile.lock ./
 RUN bundle install
 
+# Install JavaScript dependencies before copying app for the same reason
+COPY package.json package-lock.json ./
+RUN npm ci
+
 # Copy source (will be shadowed by the volume mount in docker-compose)
 COPY . .
 
 EXPOSE 3000
 
-# db:prepare runs migrations / loads schema on first boot, then starts Puma
-CMD ["bash", "-c", "bin/rails tailwindcss:build && bin/rails db:prepare && bin/rails server -b 0.0.0.0"]
+# db:prepare runs migrations / loads schema on first boot, then starts Puma.
+# Packs are built once here; use bin/dev on the host for hot reloading.
+CMD ["bash", "-c", "bin/rails tailwindcss:build && bin/shakapacker-precompile-hook && bin/shakapacker && bin/rails db:prepare && bin/rails server -b 0.0.0.0"]

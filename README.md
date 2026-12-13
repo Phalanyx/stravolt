@@ -1,24 +1,36 @@
-# README
+# Stravolt
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Live telemetry and trip history for Tesla owners. Rails 8.1 with React on Rails,
+Rspack, and Tailwind CSS v4.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+- Ruby 3.4.8
+- Node.js 20
+- SQLite
 
-* System dependencies
+## Setup
 
-* Configuration
+```bash
+bin/setup
+```
 
-* Database creation
+`bin/setup` installs gems and npm packages, prepares the database, and starts
+`bin/dev`. `bin/dev` runs the Rails server, the Rspack client and server
+bundles, and the Tailwind watcher. The landing page is server rendered, so the
+server bundle is required in development and production.
 
-* Database initialization
+## Tests
 
-* How to run the test suite
+```bash
+npm run build:test
+bundle exec rspec
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+## Where things live
 
-* Deployment instructions
-
-* ...
+- `app/javascript/src/LandingPage` contains the React landing page.
+- `app/views/layouts/landing.html.erb` is the marketing layout.
+- `lib/assets/stylesheets/landing.css` holds the landing page type, color, and motion tokens.
+- `public/404.html` is the branded not found page.
+- Legal pages live in `app/views/legal`.
