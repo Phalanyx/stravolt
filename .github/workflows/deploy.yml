@@ -22,9 +22,34 @@ jobs:
             cd /home/ubuntu/stravolt
 
             # Keep server-local edits out of the way without losing them.
-            git stash push -u -m "pre-deploy $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
+            git stash push -m "pre-deploy $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
             git fetch origin main
             git reset --hard origin/main
+
+            # Recover .env if an earlier deploy stashed it as an untracked file.
+            if [ ! -f .env ]; then
+              for stash_ref in $(git stash list --format='%gd'); do
+                if git cat-file -e "${stash_ref}^3:.env" 2>/dev/null; then
+                  git show "${stash_ref}^3:.env" > .env
+                  chmod 600 .env
+                  break
+                fi
+              done
+            fi
+
+            if [ ! -f .env ]; then
+              echo "ERROR: .env is missing and no stashed copy was found." >&2
+              exit 1
+            fi
+
+            # Load the same environment the systemd service uses.
+            set -a
+            . ./.env
+            set +a
+
+            if [ -z "${RAILS_MASTER_KEY:-}" ] && [ -f config/master.key ]; then
+              export RAILS_MASTER_KEY="$(sudo cat config/master.key)"
+            fi
 
             # React on Rails needs Node 20.19 or newer for Rspack.
             NODE_OK=no
