@@ -53,8 +53,10 @@ jobs:
             fi
 
             echo "== restart =="
+            sudo systemctl kill -s SIGKILL stravolt >/dev/null 2>&1 || true
+            sleep 2
             sudo systemctl reset-failed stravolt >/dev/null 2>&1 || true
-            sudo systemctl restart stravolt || true
+            sudo systemctl start stravolt || true
             sleep 8
 
             echo "== active =="
