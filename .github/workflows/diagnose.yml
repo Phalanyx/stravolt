@@ -1,4 +1,4 @@
-name: Diagnose production
+name: Recover production
 
 on:
   push:
@@ -6,39 +6,69 @@ on:
   workflow_dispatch:
 
 jobs:
-  diagnose:
+  recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect server
+      - name: Restore env and rebuild assets
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.ORACLE_CLOUD_HOST }}
           username: ubuntu
           key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
-          command_timeout: 3m
+          command_timeout: 10m
           script: |
-            set -x
+            set -uo pipefail
             cd /home/ubuntu/stravolt || exit 1
+
+            echo "== commit =="
             git log --oneline -1
-            ls -la .env config/master.key 2>&1
-            echo "===== service ====="
-            timeout 15s sudo systemctl is-active stravolt 2>&1 || true
-            timeout 15s sudo systemctl status stravolt --no-pager -l 2>&1 | head -80 || true
-            echo "===== journal ====="
-            timeout 15s sudo journalctl -u stravolt -n 120 --no-pager 2>&1 | tail -120 || true
-            echo "===== processes ====="
-            ps aux | grep -E "puma|rails server" | grep -v grep || true
-            ss -ltnp 2>/dev/null | grep 3000 || true
-            echo "===== versions ====="
-            ruby -v
-            bundle -v
-            node -v
-            echo "===== service unit ====="
-            timeout 15s sudo cat /etc/systemd/system/stravolt.service 2>&1 || true
-            echo "===== app log ====="
-            tail -80 log/production.log 2>&1 || true
-            echo "===== boot test ====="
-            if [ -z "${RAILS_MASTER_KEY:-}" ] && [ -f config/master.key ]; then
-              export RAILS_MASTER_KEY="$(sudo cat config/master.key)"
+
+            echo "== env file =="
+            if [ ! -s .env ]; then
+              for stash_ref in $(git stash list --format='%gd'); do
+                if git cat-file -e "${stash_ref}^3:.env" 2>/dev/null; then
+                  git show "${stash_ref}^3:.env" > .env
+                  chmod 600 .env
+                  echo "restored .env from ${stash_ref}"
+                  break
+                fi
+              done
             fi
-            timeout 30s env RAILS_ENV=production bundle exec rails runner 'puts "boot ok"' 2>&1 | tail -40 || true
+            if [ ! -s .env ]; then
+              echo "ERROR: .env is missing and could not be restored from a stash." >&2
+              exit 1
+            fi
+            ls -l .env
+
+            echo "== master key file =="
+            if [ -f config/master.key ]; then
+              echo "config/master.key exists"
+            else
+              echo "config/master.key is missing"
+            fi
+
+            echo "== load env =="
+            set -a
+            . ./.env
+            set +a
+            if [ -z "${RAILS_MASTER_KEY:-}" ] && [ -f config/master.key ]; then
+              RAILS_MASTER_KEY="$(sudo cat config/master.key)"
+              export RAILS_MASTER_KEY
+            fi
+
+            echo "== migrate =="
+            timeout 120s env RAILS_ENV=production bundle exec rails db:migrate
+            echo "== precompile =="
+            timeout 300s env RAILS_ENV=production bundle exec rails assets:precompile
+
+            echo "== restart =="
+            sudo systemctl restart stravolt || true
+            sleep 5
+
+            echo "== status =="
+            sudo systemctl is-active stravolt || true
+            curl -fsS http://127.0.0.1:3000/up && echo "up ok" || true
+            echo "== landing check =="
+            curl -fsS http://127.0.0.1:3000/ | grep -q "Your Tesla, live." && echo "landing ok" || echo "landing missing"
+            echo "== journal =="
+            sudo journalctl -u stravolt -n 60 --no-pager | tail -60
