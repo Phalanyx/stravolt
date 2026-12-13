@@ -15,11 +15,43 @@ jobs:
           host: ${{ secrets.ORACLE_CLOUD_HOST }}
           username: ubuntu
           key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
+          command_timeout: 15m
           script: |
+            set -euo pipefail
+
             cd /home/ubuntu/stravolt
-            git pull origin main
-            bundle install --without development test
+
+            # Keep server-local edits out of the way without losing them.
+            git stash push -u -m "pre-deploy $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
+            git fetch origin main
+            git reset --hard origin/main
+
+            # React on Rails needs Node 20.19 or newer for Rspack.
+            NODE_OK=no
+            if command -v node >/dev/null 2>&1; then
+              if node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 20 || (a === 20 && b >= 19) ? 0 : 1)'; then
+                NODE_OK=yes
+              fi
+            fi
+            if [ "$NODE_OK" != "yes" ]; then
+              curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+              sudo DEBIAN_FRONTEND=noninteractive apt-get install -y nodejs
+            fi
+
+            bundle config set --local without 'development test'
+            bundle install
             npm ci
+
+            rm -rf public/assets public/packs ssr-generated
             RAILS_ENV=production bundle exec rails db:migrate
             RAILS_ENV=production bundle exec rails assets:precompile
             sudo systemctl restart stravolt
+
+            # Do not report success unless the new landing page is live.
+            for _ in $(seq 1 10); do
+              if curl -fsS http://127.0.0.1:3000/up >/dev/null 2>&1; then
+                break
+              fi
+              sleep 2
+            done
+            curl -fsS http://127.0.0.1:3000/ | grep -q "Your Tesla, live."
