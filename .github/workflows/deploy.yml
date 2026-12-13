@@ -39,7 +39,7 @@ jobs:
             fi
 
             bundle config set --local without 'development test'
-            bundle install
+            sudo env PATH="$PATH" bundle install
             npm ci
 
             rm -rf public/assets public/packs ssr-generated
