@@ -53,6 +53,14 @@ backup/
 yarn-debug.log*
 .yarn-integrity
 
+# TLS and signing material
+*.crt
+*.p12
+*.pfx
+*.der
+*.key
+/vehicle-command/config/
+
 # React on Rails (generated and local files)
 **/generated/**
 ssr-generated
