@@ -1,6 +1,8 @@
 name: Diagnose production
 
 on:
+  push:
+    branches: [diagnose-production]
   workflow_dispatch:
 
 jobs:
