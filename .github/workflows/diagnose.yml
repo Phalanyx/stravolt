@@ -1,0 +1,35 @@
+name: Diagnose production
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.ORACLE_CLOUD_HOST }}
+          username: ubuntu
+          key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
+          command_timeout: 5m
+          script: |
+            set -x
+            cd /home/ubuntu/stravolt || exit 1
+            git log --oneline -1
+            ls -la .env config/master.key 2>&1
+            sudo systemctl status stravolt --no-pager -l 2>&1 | head -80
+            echo "===== journal ====="
+            sudo journalctl -u stravolt -n 120 --no-pager 2>&1
+            echo "===== versions ====="
+            ruby -v
+            bundle -v
+            node -v
+            echo "===== service unit ====="
+            sudo cat /etc/systemd/system/stravolt.service
+            echo "===== boot test ====="
+            if [ -z "${RAILS_MASTER_KEY:-}" ] && [ -f config/master.key ]; then
+              export RAILS_MASTER_KEY="$(sudo cat config/master.key)"
+            fi
+            RAILS_ENV=production bundle exec rails runner 'puts "boot ok"' 2>&1 | tail -40
