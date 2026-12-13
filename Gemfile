@@ -11,7 +11,7 @@ gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 # React on Rails with Rspack for the marketing landing page
-gem "react_on_rails", "= 17.3"
+gem "react_on_rails", "= 16.6.0"
 gem "shakapacker", "= 10.3.2"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
 gem "turbo-rails"
