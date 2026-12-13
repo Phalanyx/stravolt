@@ -9,59 +9,23 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Restart and report
+      - name: Report service state
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.ORACLE_CLOUD_HOST }}
           username: ubuntu
           key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
-          command_timeout: 2m
+          command_timeout: 1m
           script: |
-            set -uo pipefail
+            set -u
             cd /home/ubuntu/stravolt || exit 1
-
             echo "== commit =="
             git log --oneline -1
-
-            echo "== env =="
-            if [ ! -s .env ]; then
-              for stash_ref in $(git stash list --format='%gd'); do
-                if git cat-file -e "${stash_ref}^3:.env" 2>/dev/null; then
-                  git show "${stash_ref}^3:.env" > .env
-                  chmod 600 .env
-                  echo "restored .env from ${stash_ref}"
-                  break
-                fi
-              done
-            fi
-            if [ ! -s .env ]; then
-              echo "ERROR: .env is missing" >&2
-              exit 1
-            fi
-            ls -l .env
-
-            echo "== master key =="
-            if [ -f config/master.key ]; then echo "present"; else echo "missing"; fi
-
-            echo "== load env =="
-            set -a
-            . ./.env
-            set +a
-            if [ -z "${RAILS_MASTER_KEY:-}" ] && [ -f config/master.key ]; then
-              RAILS_MASTER_KEY="$(sudo cat config/master.key)"
-              export RAILS_MASTER_KEY
-            fi
-
-            echo "== restart =="
-            sudo systemctl kill -s SIGKILL stravolt >/dev/null 2>&1 || true
-            sleep 2
-            sudo systemctl reset-failed stravolt >/dev/null 2>&1 || true
-            sudo systemctl start stravolt || true
-            sleep 8
-
+            echo "== files =="
+            ls -l .env config/master.key 2>&1 || true
             echo "== active =="
-            sudo systemctl is-active stravolt || true
-            echo "== health =="
-            timeout 10s curl -fsS --max-time 10 http://127.0.0.1:3000/up && echo "up ok" || true
+            sudo systemctl is-active stravolt 2>&1 || true
             echo "== journal =="
-            sudo journalctl -u stravolt -n 80 --no-pager | tail -80
+            sudo journalctl -u stravolt -n 80 --no-pager 2>&1 | tail -80
+            echo "== port =="
+            ss -ltnp 2>/dev/null | grep 3000 || true
