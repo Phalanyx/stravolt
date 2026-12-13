@@ -59,6 +59,15 @@ apt-get install -y --no-install-recommends \
   nginx \
   libnginx-mod-stream
 
+# Node is required to compile the React on Rails packs and to run the
+# server bundle for server-side rendering. Rspack needs Node 20.19 or newer.
+NODE_OK="$(node -p "const [major, minor] = process.versions.node.split('.').map(Number); major > 20 || (major === 20 && minor >= 19) ? 1 : 0" 2>/dev/null || echo 0)"
+if [ "${NODE_OK:-0}" -ne 1 ]; then
+  step "Installing Node.js 20"
+  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+  apt-get install -y --no-install-recommends nodejs
+fi
+
 # ── 2. Bundler ────────────────────────────────────────────────────────────────
 step "Installing Bundler"
 gem install bundler --no-document
@@ -98,6 +107,11 @@ step "Installing gems"
 cd "$APP_DIR"
 bundle config set --local without "development test"
 bundle install
+
+# ── 4b. JavaScript dependencies ───────────────────────────────────────────────
+step "Installing JavaScript dependencies"
+cd "$APP_DIR"
+npm ci
 
 # ── 5. Load env + generate SECRET_KEY_BASE if missing ────────────────────────
 if [ ! -f "$APP_DIR/.env" ]; then

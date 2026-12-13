@@ -1,5 +1,9 @@
-# Auto-reload Rails server when .env, lib/, or initializers change
-# If watchexec is not installed: brew install watchexec (macOS)
-# This watches for changes in .env, lib/ directory, and config/initializers/
-web: bin/rails server  
+# Procfile for development
+# You can run these commands in separate shells.
+#
+# PORT controls the Rails server. The Rspack dev server uses the port in
+# config/shakapacker.yml.
+rails: bundle exec rails s -p ${PORT:-3000}
+dev-server: bin/shakapacker-dev-server
+server-bundle: SERVER_BUNDLE_ONLY=true bin/shakapacker-watch --watch
 css: bin/rails tailwindcss:watch

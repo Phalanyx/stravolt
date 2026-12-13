@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <% page_title = content_for?(:title) ? content_for(:title).to_s.strip : "Stravolt | Live telemetry and trip history for Tesla" %>
+    <% page_description = content_for?(:meta_description) ? content_for(:meta_description).to_s.strip : "Connect your Tesla through the official Fleet API. See speed, gear, battery, and location live, and keep a record of every trip." %>
+    <% canonical_url = "#{request.base_url}#{request.path}" %>
+    <% og_image_url = "#{request.base_url}#{asset_path("og-image.png")}" %>
+
+    <title><%= page_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= page_description %>">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#000000">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="<%= canonical_url %>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stravolt">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:url" content="<%= canonical_url %>">
+    <meta property="og:image" content="<%= og_image_url %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Stravolt: Your Tesla, live. Your drives, kept.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= page_title %>">
+    <meta name="twitter:description" content="<%= page_description %>">
+    <meta name="twitter:image" content="<%= og_image_url %>">
+    <meta name="twitter:image:alt" content="Stravolt: Your Tesla, live. Your drives, kept.">
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="preload" href="<%= asset_path("manrope-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+
+    <%# Enable the reveal states before the first paint, with a safety net if the pack fails to load. %>
+    <script>
+      document.documentElement.classList.add("js");
+      window.setTimeout(function () {
+        if (!document.documentElement.dataset.landingReady) {
+          document.documentElement.classList.add("landing-fallback");
+        }
+      }, 4000);
+    </script>
+
+    <%= render "shared/manrope" %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "landing", "data-turbo-track": "reload" %>
+    <%= javascript_pack_tag %>
+    <%= yield :head %>
+  </head>
+
+  <body class="landing-root">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <%= yield %>
+  </body>
+</html>
