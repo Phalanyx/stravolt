@@ -9,23 +9,22 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Report service state
+      - name: Check server load
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.ORACLE_CLOUD_HOST }}
           username: ubuntu
           key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
-          command_timeout: 1m
+          command_timeout: 30s
           script: |
             set -u
-            cd /home/ubuntu/stravolt || exit 1
-            echo "== commit =="
-            git log --oneline -1
-            echo "== files =="
-            ls -l .env config/master.key 2>&1 || true
-            echo "== active =="
-            sudo systemctl is-active stravolt 2>&1 || true
-            echo "== journal =="
-            sudo journalctl -u stravolt -n 80 --no-pager 2>&1 | tail -80
-            echo "== port =="
-            ss -ltnp 2>/dev/null | grep 3000 || true
+            echo "== load =="
+            uptime
+            echo "== memory =="
+            free -m
+            echo "== disk =="
+            df -h /
+            echo "== top processes =="
+            ps aux --sort=-%cpu | head -20
+            echo "== app dir =="
+            cd /home/ubuntu/stravolt && git log --oneline -1
