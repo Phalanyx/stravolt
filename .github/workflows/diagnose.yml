@@ -9,13 +9,13 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Restore env and rebuild assets
+      - name: Restart and report
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.ORACLE_CLOUD_HOST }}
           username: ubuntu
           key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
-          command_timeout: 10m
+          command_timeout: 2m
           script: |
             set -uo pipefail
             cd /home/ubuntu/stravolt || exit 1
@@ -23,7 +23,7 @@ jobs:
             echo "== commit =="
             git log --oneline -1
 
-            echo "== env file =="
+            echo "== env =="
             if [ ! -s .env ]; then
               for stash_ref in $(git stash list --format='%gd'); do
                 if git cat-file -e "${stash_ref}^3:.env" 2>/dev/null; then
@@ -35,17 +35,13 @@ jobs:
               done
             fi
             if [ ! -s .env ]; then
-              echo "ERROR: .env is missing and could not be restored from a stash." >&2
+              echo "ERROR: .env is missing" >&2
               exit 1
             fi
             ls -l .env
 
-            echo "== master key file =="
-            if [ -f config/master.key ]; then
-              echo "config/master.key exists"
-            else
-              echo "config/master.key is missing"
-            fi
+            echo "== master key =="
+            if [ -f config/master.key ]; then echo "present"; else echo "missing"; fi
 
             echo "== load env =="
             set -a
@@ -56,19 +52,14 @@ jobs:
               export RAILS_MASTER_KEY
             fi
 
-            echo "== migrate =="
-            timeout 120s env RAILS_ENV=production bundle exec rails db:migrate
-            echo "== precompile =="
-            timeout 300s env RAILS_ENV=production bundle exec rails assets:precompile
-
             echo "== restart =="
+            sudo systemctl reset-failed stravolt >/dev/null 2>&1 || true
             sudo systemctl restart stravolt || true
-            sleep 5
+            sleep 8
 
-            echo "== status =="
+            echo "== active =="
             sudo systemctl is-active stravolt || true
-            curl -fsS http://127.0.0.1:3000/up && echo "up ok" || true
-            echo "== landing check =="
-            curl -fsS http://127.0.0.1:3000/ | grep -q "Your Tesla, live." && echo "landing ok" || echo "landing missing"
+            echo "== health =="
+            timeout 10s curl -fsS --max-time 10 http://127.0.0.1:3000/up && echo "up ok" || true
             echo "== journal =="
-            sudo journalctl -u stravolt -n 60 --no-pager | tail -60
+            sudo journalctl -u stravolt -n 80 --no-pager | tail -80
