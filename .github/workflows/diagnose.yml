@@ -9,7 +9,7 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Restore stashed credentials
+      - name: Start and verify
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -24,29 +24,16 @@ jobs:
             -o BatchMode=yes \
             ubuntu@"$SSH_HOST" '
               cd /home/ubuntu/stravolt || exit 1
-              echo "== stashes =="
-              git stash list --format="%gd %s"
-              echo "== env keys =="
-              cut -d= -f1 .env | sort
-              echo "== credentials in stash =="
-              FOUND=""
-              for ref in $(git stash list --format="%gd"); do
-                if git diff --name-only "${ref}^1" "${ref}" | grep -q "^config/credentials.yml.enc$"; then
-                  echo "found in ${ref}"
-                  FOUND="${ref}"
-                  break
-                fi
-              done
-              if [ -n "$FOUND" ]; then
-                git checkout "$FOUND" -- config/credentials.yml.enc
-                echo "restored config/credentials.yml.enc from $FOUND"
-              else
-                echo "no stashed credentials found"
-              fi
-              echo "== boot test =="
-              if [ -z "${RAILS_MASTER_KEY:-}" ] && [ -f config/master.key ]; then
-                RAILS_MASTER_KEY="$(sudo cat config/master.key)"
-                export RAILS_MASTER_KEY
-              fi
-              timeout 30s env RAILS_ENV=production bundle exec rails runner "puts %q{boot ok}" 2>&1 | head -20
+              timeout 10s sudo -n systemctl start --no-block stravolt 2>&1; echo "start=$?"
+              sleep 10
+              echo "== active =="
+              timeout 5s sudo -n systemctl is-active stravolt 2>&1 || true
+              echo "== health =="
+              timeout 5s curl -sS --max-time 5 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/up 2>&1 || true
+              echo "== landing status =="
+              timeout 5s curl -sS --max-time 5 -o /tmp/landing.html -w "%{http_code}\n" http://127.0.0.1:3000/ 2>&1 || true
+              echo "== landing text =="
+              grep -o "Your Tesla, live." /tmp/landing.html | head -1 || true
+              echo "== packs =="
+              ls public/packs/js/generated/LandingPage* ssr-generated/server-bundle.js 2>&1 | head -5 || true
             '
