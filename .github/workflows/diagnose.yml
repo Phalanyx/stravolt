@@ -1,4 +1,4 @@
-name: Recover production
+name: SSH check
 
 on:
   push:
@@ -6,25 +6,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  recover:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check server load
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.ORACLE_CLOUD_HOST }}
-          username: ubuntu
-          key: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
-          command_timeout: 30s
-          script: |
-            set -u
-            echo "== load =="
-            uptime
-            echo "== memory =="
-            free -m
-            echo "== disk =="
-            df -h /
-            echo "== top processes =="
-            ps aux --sort=-%cpu | head -20
-            echo "== app dir =="
-            cd /home/ubuntu/stravolt && git log --oneline -1
+      - name: Raw SSH with timeout
+        env:
+          SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
+          SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
+        run: |
+          set -u
+          printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
+          chmod 600 /tmp/deploy_key
+          timeout 25s ssh -i /tmp/deploy_key \
+            -o StrictHostKeyChecking=no \
+            -o UserKnownHostsFile=/dev/null \
+            -o ConnectTimeout=10 \
+            -o BatchMode=yes \
+            -o ServerAliveInterval=5 \
+            -o ServerAliveCountMax=2 \
+            ubuntu@"$SSH_HOST" \
+            'echo CONNECTED; uptime; free -m; df -h /; systemctl is-active stravolt || true'
