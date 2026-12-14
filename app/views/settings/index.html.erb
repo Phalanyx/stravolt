@@ -3,15 +3,15 @@
   <h1 class="app-page-title mb-6">Settings</h1>
 
   <%# Account Information %>
-  <div class="bg-[#181818] rounded-2xl border border-[#272727] mb-4">
-    <div class="px-6 py-4 border-b border-[#272727]">
+  <div class="bg-white rounded-lg border border-black mb-4">
+    <div class="px-6 py-4 border-b border-black">
       <h2 class="app-card-title">Account</h2>
     </div>
     <div class="px-6 py-4">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
-          <p class="text-sm text-[#9b9b9b]">Email</p>
-          <p class="mt-1 truncate text-sm font-medium text-white"><%= current_user.email %></p>
+          <p class="text-sm text-[#4b5563]">Email</p>
+          <p class="mt-1 truncate text-sm font-medium text-[#111827]"><%= current_user.email %></p>
         </div>
         <%= link_to "Edit account", edit_user_registration_path, class: "app-button app-button-secondary w-full sm:w-auto" %>
       </div>
@@ -19,12 +19,12 @@
   </div>
 
   <%# Partner account Registration %>
-  <div class="bg-[#181818] rounded-2xl border border-[#272727] mb-4">
-    <div class="px-6 py-4 border-b border-[#272727]">
+  <div class="bg-white rounded-lg border border-black mb-4">
+    <div class="px-6 py-4 border-b border-black">
       <h2 class="app-card-title">Partner account</h2>
     </div>
     <div class="px-6 py-4">
-      <p class="text-sm text-[#9b9b9b] mb-4">
+      <p class="text-sm text-[#4b5563] mb-4">
         Before using the Tesla Fleet API, register your domain as a partner account. This is a setup step you only do once.
       </p>
       <%= button_to "Register partner account", tesla_partner_register_path, method: :post,
@@ -33,8 +33,8 @@
   </div>
 
   <%# Tesla connection %>
-  <div class="bg-[#181818] rounded-2xl border border-[#272727]">
-    <div class="px-6 py-4 border-b border-[#272727]">
+  <div class="bg-white rounded-lg border border-black">
+    <div class="px-6 py-4 border-b border-black">
       <h2 class="app-card-title">Tesla connection</h2>
     </div>
     <div class="px-6 py-6">
@@ -43,30 +43,30 @@
           <%# Connection status %>
           <div class="flex items-center gap-2">
             <% if current_user.tesla_verified? %>
-              <span class="h-1 w-1 rounded-full bg-green-500"></span>
-              <span class="text-sm font-medium text-[#8ee38e]">Verified with Fleet API</span>
+              <span class="h-1 w-1 rounded-full bg-[#16a34a]"></span>
+              <span class="text-sm font-medium text-[#15803d]">Verified with Fleet API</span>
             <% elsif current_user.tesla_started? %>
-              <span class="h-1 w-1 rounded-full bg-amber-500"></span>
-              <span class="text-sm font-medium text-[#f2c94c]">OAuth complete. Needs Fleet API verification.</span>
+              <span class="h-1 w-1 rounded-full bg-[#d97706]"></span>
+              <span class="text-sm font-medium text-[#b45309]">OAuth complete. Needs Fleet API verification.</span>
             <% end %>
           </div>
 
           <%# Details %>
           <div class="space-y-2 pt-1">
             <div class="flex justify-between">
-              <span class="text-sm text-[#9b9b9b]">Status</span>
+              <span class="text-sm text-[#4b5563]">Status</span>
               <% if current_user.tesla_verified? %>
-                <span class="text-sm text-[#8ee38e]">Ready to use Fleet API</span>
+                <span class="text-sm text-[#15803d]">Ready to use Fleet API</span>
               <% elsif current_user.tesla_started? %>
-                <span class="text-sm text-[#f2c94c]">Needs verification</span>
+                <span class="text-sm text-[#b45309]">Needs verification</span>
               <% end %>
             </div>
             <div class="flex justify-between">
-              <span class="text-sm text-[#9b9b9b]">Token</span>
+              <span class="text-sm text-[#4b5563]">Token</span>
               <% if current_user.valid_access_token? %>
-                <span class="text-sm text-[#8ee38e]">Valid (expires in <%= time_ago_in_words(current_user.token_expires_at) %>)</span>
+                <span class="text-sm text-[#15803d]">Valid (expires in <%= time_ago_in_words(current_user.token_expires_at) %>)</span>
               <% else %>
-                <span class="text-sm text-[#f2c94c]">Expired. Needs refresh.</span>
+                <span class="text-sm text-[#b45309]">Expired. Needs refresh.</span>
               <% end %>
             </div>
           </div>
@@ -83,10 +83,10 @@
                       class="app-button app-button-danger">
                 Disconnect Tesla
               </button>
-              <dialog class="modal rounded-2xl p-0" data-modal-target="dialog" data-action="click->modal#backdropClose">
-                <div class="bg-[#181818] rounded-2xl p-6 w-full max-w-sm">
+              <dialog class="modal rounded-lg border border-black p-0" data-modal-target="dialog" data-action="click->modal#backdropClose">
+                <div class="bg-white rounded-lg p-6 w-full max-w-sm">
                   <h3 class="app-card-title mb-2">Disconnect Tesla?</h3>
-                  <p class="text-sm text-[#9b9b9b] mb-6">This will remove your Tesla account connection. You can reconnect at any time.</p>
+                  <p class="text-sm text-[#4b5563] mb-6">This will remove your Tesla account connection. You can reconnect at any time.</p>
                   <div class="flex gap-2 justify-end">
                     <button data-action="click->modal#close"
                             class="app-button app-button-secondary">
@@ -104,10 +104,10 @@
       <% else %>
         <div class="space-y-4">
           <div class="flex items-center gap-2">
-            <span class="h-1 w-1 rounded-full bg-[#6f6f6f]"></span>
-            <span class="text-sm font-medium text-[#9b9b9b]">Not connected</span>
+            <span class="h-1 w-1 rounded-full bg-black"></span>
+            <span class="text-sm font-medium text-[#4b5563]">Not connected</span>
           </div>
-          <p class="text-sm text-[#9b9b9b]">
+          <p class="text-sm text-[#4b5563]">
             Connect your Tesla account to access vehicle data and remote commands.
           </p>
           <%= button_to "Connect Tesla account", "/auth/tesla",

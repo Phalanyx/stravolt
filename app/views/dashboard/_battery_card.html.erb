@@ -3,14 +3,14 @@
   battery_range = vehicle_data.dig('charge_state', 'battery_range')&.round
   charging_state = vehicle_data.dig('charge_state', 'charging_state')
 %>
-<div class="bg-[#181818] rounded-2xl border border-[#272727] p-6">
+<div class="flex flex-col rounded-lg border border-black bg-white p-6">
   <h2 class="app-section-label mb-4">Battery</h2>
 
-  <div class="space-y-4">
+  <div class="flex flex-1 flex-col justify-between gap-4">
     <div>
       <div class="flex justify-between items-baseline mb-2">
-        <span class="text-sm text-[#9b9b9b]">Charge level</span>
-        <span class="text-2xl font-semibold text-white">
+        <span class="text-sm text-[#4b5563]">Charge level</span>
+        <span class="text-3xl font-light tracking-tight text-[#111827] tabular-nums">
           <span data-controller="animated-number"
                data-animated-number-end-value="<%= battery_level %>"
                data-animated-number-duration-value="700"
@@ -18,27 +18,27 @@
                class="inline-block"></span>
         </span>
       </div>
-      <div class="w-full bg-[#313131] rounded-full h-2">
-        <div class="h-2 rounded-full <%= battery_level > 20 ? 'bg-[#c9f24d]' : 'bg-red-500' %>"
+      <div class="w-full bg-black/10 rounded-full h-2">
+        <div class="h-2 rounded-full <%= battery_level > 20 ? 'bg-black' : 'bg-[#dc2626]' %>"
              style="width: <%= battery_level %>%"></div>
       </div>
     </div>
 
     <div class="flex justify-between">
-      <span class="text-sm text-[#9b9b9b]">Range</span>
-      <span class="text-sm font-medium text-white">
+      <span class="text-sm text-[#4b5563]">Range</span>
+      <span class="text-sm font-medium text-[#111827]">
         <%= battery_range ? "#{battery_range} mi" : 'N/A' %>
       </span>
     </div>
 
     <div class="flex justify-between items-center">
-      <span class="text-sm text-[#9b9b9b]">Status</span>
+      <span class="text-sm text-[#4b5563]">Status</span>
       <% if charging_state == 'Charging' %>
         <span class="app-badge app-badge-success">
           Charging
         </span>
       <% else %>
-        <span class="text-sm font-medium text-white">
+        <span class="text-sm font-medium text-[#111827]">
           <%= charging_state&.titleize || 'Unknown' %>
         </span>
       <% end %>

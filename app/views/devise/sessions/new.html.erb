@@ -1,8 +1,8 @@
 <% content_for :title, "Sign in | Stravolt" %>
 <div class="mx-auto w-full max-w-md px-4 py-16">
   <p class="app-section-label">Account</p>
-  <h1 class="heading-4 mt-4">Welcome back.</h1>
-  <p class="body-3 mt-2 max-w-[680px] text-[#9b9b9b]">
+  <h1 class="heading-3 mt-4">Welcome back.</h1>
+  <p class="body-3 mt-2 max-w-[680px] text-[#4b5563]">
     Sign in to see your vehicles, live state, and recorded trips.
   </p>
 
@@ -23,8 +23,8 @@
 
         <% if devise_mapping.rememberable? %>
           <div class="flex items-center gap-2">
-            <%= f.check_box :remember_me, class: "h-4 w-4 rounded border-[#313131] bg-black accent-[#c9f24d]" %>
-            <%= f.label :remember_me, class: "body-6 text-[#9b9b9b]" %>
+            <%= f.check_box :remember_me, class: "h-4 w-4 rounded border-black bg-white accent-black" %>
+            <%= f.label :remember_me, class: "body-6 text-[#4b5563]" %>
           </div>
         <% end %>
 
@@ -32,11 +32,11 @@
       </div>
     <% end %>
 
-    <div class="mt-6 border-t border-[#272727] pt-6">
+    <div class="mt-6 border-t border-black pt-6">
       <%= render "devise/shared/links" %>
     </div>
   </div>
 
   <%= link_to "Back to Stravolt", root_path,
-        class: "body-5 mt-6 inline-flex text-[#6f6f6f] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
+        class: "body-5 mt-6 inline-flex text-[#6b7280] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#111827]" %>
 </div>

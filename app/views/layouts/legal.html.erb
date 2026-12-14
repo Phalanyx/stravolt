@@ -7,27 +7,29 @@
     <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= page_description %>">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-    <link rel="preload" href="<%= asset_path("manrope-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("open-sans-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("jetbrains-mono-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
 
-    <%= render "shared/manrope" %>
+    <%= render "shared/fonts" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "landing", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "app", "data-turbo-track": "reload" %>
   </head>
 
   <body class="landing-root">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="px-4 pt-8">
-      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
-        <a href="<%= root_path %>" class="inline-flex items-center gap-2 rounded-lg text-white" aria-label="Stravolt home">
-          <span class="flex h-6 w-6 items-center justify-center rounded-md border border-[#313131] bg-[#181818] text-[#c9f24d]">
+    <header class="border-b border-black">
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <a href="<%= root_path %>" class="inline-flex items-center gap-2 rounded-full text-[#111827]" aria-label="Stravolt home">
+          <span class="flex h-7 w-7 items-center justify-center rounded-md bg-black text-white">
             <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true">
               <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17Z"/>
             </svg>
@@ -36,28 +38,28 @@
         </a>
 
         <div class="flex items-center gap-4">
-          <a href="<%= root_path %>" class="caption-1 hidden text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white md:inline-flex">Back to home</a>
-          <a href="<%= user_signed_in? ? dashboard_path : new_user_registration_path %>" class="button-sm whitespace-nowrap rounded-lg bg-[#c9f24d] px-3 py-2 text-black transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-105 active:scale-[0.98]">
-            <span class="md:hidden"><%= user_signed_in? ? "Dashboard" : "Connect" %></span>
-            <span class="hidden md:inline"><%= user_signed_in? ? "Dashboard" : "Connect your Tesla" %></span>
+          <a href="<%= root_path %>" class="caption-1 hidden text-[#4b5563] transition-colors duration-200 hover:text-black sm:inline-flex">Back to home</a>
+          <a href="<%= user_signed_in? ? dashboard_path : new_user_registration_path %>" class="app-button app-button-primary">
+            <span class="sm:hidden"><%= user_signed_in? ? "Dashboard" : "Connect" %></span>
+            <span class="hidden sm:inline"><%= user_signed_in? ? "Dashboard" : "Connect your Tesla" %></span>
           </a>
         </div>
       </div>
     </header>
 
-    <main id="main" class="px-4 pb-24 pt-16">
+    <main id="main" class="px-4 pb-24 pt-16 sm:px-6">
       <div class="mx-auto w-full max-w-2xl">
         <%= yield %>
       </div>
     </main>
 
-    <footer class="border-t border-[#272727] px-4 py-8">
-      <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 md:flex-row md:items-center md:justify-between">
-        <p class="caption-5 text-[#6f6f6f]">© <%= Date.current.year %> Stravolt. All rights reserved.</p>
+    <footer class="border-t border-black px-4 py-8 sm:px-6">
+      <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="mono-label text-[#6b7280]">© <%= Date.current.year %> Stravolt</p>
         <div class="flex items-center gap-4">
-          <a href="<%= privacy_path %>" class="caption-2 text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white">Privacy</a>
-          <a href="<%= terms_path %>" class="caption-2 text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white">Terms</a>
-          <a href="<%= root_path %>" class="caption-2 text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white">Home</a>
+          <a href="<%= privacy_path %>" class="caption-2 text-[#4b5563] transition-colors duration-200 hover:text-black">Privacy</a>
+          <a href="<%= terms_path %>" class="caption-2 text-[#4b5563] transition-colors duration-200 hover:text-black">Terms</a>
+          <a href="<%= root_path %>" class="caption-2 text-[#4b5563] transition-colors duration-200 hover:text-black">Home</a>
         </div>
       </div>
     </footer>

@@ -9,8 +9,8 @@
     <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= page_description %>">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="<%= canonical_url %>">
 
@@ -32,7 +32,8 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-    <link rel="preload" href="<%= asset_path("manrope-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("open-sans-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("jetbrains-mono-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
 
     <%# Enable the reveal states before the first paint, with a safety net if the pack fails to load. %>
     <script>
@@ -44,7 +45,7 @@
       }, 4000);
     </script>
 
-    <%= render "shared/manrope" %>
+    <%= render "shared/fonts" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "landing", "data-turbo-track": "reload" %>
     <%= javascript_pack_tag %>
