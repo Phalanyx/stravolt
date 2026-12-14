@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Boot Rails manually
+      - name: Show boot error head
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -17,16 +17,13 @@ jobs:
           set -u
           printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
-          timeout 60s ssh -i /tmp/deploy_key \
+          timeout 50s ssh -i /tmp/deploy_key \
             -o StrictHostKeyChecking=no \
             -o UserKnownHostsFile=/dev/null \
             -o ConnectTimeout=10 \
             -o BatchMode=yes \
             ubuntu@"$SSH_HOST" '
               cd /home/ubuntu/stravolt || exit 1
-              echo "== stop first =="
-              timeout 10s sudo -n systemctl stop stravolt >/dev/null 2>&1 || true
-              echo "== boot =="
               set -a
               . ./.env
               set +a
@@ -34,6 +31,5 @@ jobs:
                 RAILS_MASTER_KEY="$(sudo cat config/master.key)"
                 export RAILS_MASTER_KEY
               fi
-              timeout 35s env RAILS_ENV=production bundle exec rails runner "puts %q{boot ok}" 2>&1 | tail -60
-              echo "== exit =="
+              timeout 30s env RAILS_ENV=production bundle exec rails runner "puts %q{boot ok}" 2>&1 | head -40
             '
