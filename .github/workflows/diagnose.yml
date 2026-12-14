@@ -1,4 +1,4 @@
-name: SSH check
+name: Diagnose production
 
 on:
   push:
@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Raw SSH with timeout
+      - name: Inspect service state
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -17,12 +17,22 @@ jobs:
           set -u
           printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
-          timeout 25s ssh -i /tmp/deploy_key \
+          timeout 40s ssh -i /tmp/deploy_key \
             -o StrictHostKeyChecking=no \
             -o UserKnownHostsFile=/dev/null \
             -o ConnectTimeout=10 \
             -o BatchMode=yes \
             -o ServerAliveInterval=5 \
             -o ServerAliveCountMax=2 \
-            ubuntu@"$SSH_HOST" \
-            'echo CONNECTED; uptime; free -m; df -h /; systemctl is-active stravolt || true'
+            ubuntu@"$SSH_HOST" '
+              echo "== status =="
+              timeout 10s sudo -n systemctl status stravolt --no-pager -l 2>&1 | head -70 || true
+              echo "== journal =="
+              timeout 10s sudo -n journalctl -u stravolt -n 100 --no-pager 2>&1 | tail -100 || true
+              echo "== processes =="
+              ps aux | grep -E "puma|rails|ruby" | grep -v grep || true
+              echo "== port =="
+              ss -ltnp 2>/dev/null | grep 3000 || true
+              echo "== local health =="
+              timeout 5s curl -sS --max-time 5 http://127.0.0.1:3000/up 2>&1 || true
+            '
