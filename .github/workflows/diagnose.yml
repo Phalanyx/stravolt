@@ -1,4 +1,4 @@
-name: Rebuild production assets
+name: Diagnose production
 
 on:
   push:
@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  rebuild:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Precompile and restart
+      - name: Check load during deploy
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -17,31 +17,15 @@ jobs:
           set -u
           printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
-          timeout 420s ssh -i /tmp/deploy_key \
+          timeout 40s ssh -i /tmp/deploy_key \
             -o StrictHostKeyChecking=no \
             -o UserKnownHostsFile=/dev/null \
             -o ConnectTimeout=10 \
             -o BatchMode=yes \
             ubuntu@"$SSH_HOST" '
-              cd /home/ubuntu/stravolt || exit 1
-              set -a
-              . ./.env
-              set +a
-              echo "== precompile =="
-              timeout 300s env RAILS_ENV=production bundle exec rails assets:precompile 2>&1 | tail -30
-              echo "== restart =="
-              sudo -n systemctl kill -s SIGKILL stravolt >/dev/null 2>&1 || true
-              sleep 2
-              sudo -n systemctl reset-failed stravolt >/dev/null 2>&1 || true
-              sudo -n systemctl start --no-block stravolt || true
-              sleep 10
-              echo "== active =="
-              sudo -n systemctl is-active stravolt 2>&1 || true
-              echo "== health =="
-              curl -sS --max-time 5 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/up 2>&1 || true
-              echo "== landing =="
-              curl -sS --max-time 10 -o /tmp/landing.html -w "%{http_code}\n" http://127.0.0.1:3000/ 2>&1 || true
-              grep -o "Your Tesla, live." /tmp/landing.html | head -1 || true
-              echo "== packs =="
-              ls public/packs/js/generated/LandingPage* ssr-generated/server-bundle.js 2>&1 | head -5 || true
+              echo "== load =="; uptime
+              echo "== memory =="; free -m
+              echo "== top =="; ps -eo pid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu | head -15
+              echo "== port =="; ss -ltnp 2>/dev/null | grep 3000 || true
+              echo "== health =="; timeout 5s curl -sS --max-time 5 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/up 2>&1 || true
             '
