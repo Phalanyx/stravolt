@@ -1,84 +1,85 @@
+<% content_for :title, "Trip detail | Stravolt" %>
 <div class="max-w-5xl mx-auto">
-  <div class="flex items-start justify-between mb-6">
+  <div class="flex flex-col gap-4 mb-6 sm:flex-row sm:items-start sm:justify-between">
     <div>
-      <h1 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">Trip Detail</h1>
-      <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
-        <%= @vehicle.display_name || 'Tesla' %> &mdash; <%= @trip.started_at.strftime("%b %-d, %Y %H:%M") %>
+      <h1 class="app-page-title">Trip detail</h1>
+      <p class="text-sm text-[#9b9b9b] mt-0.5">
+        <%= @vehicle.display_name || 'Tesla' %> · <%= @trip.started_at.strftime("%b %-d, %Y %H:%M") %>
       </p>
     </div>
-    <%= link_to "All Trips", vehicle_trips_path(@vehicle),
-          class: "inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors" %>
+    <%= link_to "All trips", vehicle_trips_path(@vehicle),
+          class: "app-button app-button-secondary" %>
   </div>
 
   <%# Stat cards %>
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4">
-      <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">Duration</p>
-      <p class="text-xl font-semibold text-neutral-900 dark:text-neutral-100"><%= @trip.duration_formatted || '—' %></p>
+    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+      <p class="app-section-label mb-1">Duration</p>
+      <p class="app-value"><%= @trip.duration_formatted || 'N/A' %></p>
     </div>
-    <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4">
-      <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">Distance</p>
-      <p class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-        <%= @trip.distance_km.present? ? ("%.2f km" % @trip.distance_km) : '—' %>
+    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+      <p class="app-section-label mb-1">Distance</p>
+      <p class="app-value">
+        <%= @trip.distance_km.present? ? ("%.2f km" % @trip.distance_km) : 'N/A' %>
       </p>
     </div>
-    <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4">
-      <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">Avg Speed</p>
-      <p class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-        <%= @trip.avg_speed_kmh.present? ? ("%.1f km/h" % @trip.avg_speed_kmh) : '—' %>
+    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+      <p class="app-section-label mb-1">Avg speed</p>
+      <p class="app-value">
+        <%= @trip.avg_speed_kmh.present? ? ("%.1f km/h" % @trip.avg_speed_kmh) : 'N/A' %>
       </p>
     </div>
-    <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4">
-      <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">Battery Used</p>
-      <p class="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-        <%= @trip.battery_consumed_percent.present? ? ("%.1f%%" % @trip.battery_consumed_percent) : '—' %>
+    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+      <p class="app-section-label mb-1">Battery used</p>
+      <p class="app-value">
+        <%= @trip.battery_consumed_percent.present? ? ("%.1f%%" % @trip.battery_consumed_percent) : 'N/A' %>
       </p>
     </div>
   </div>
 
   <%# Intervals table %>
-  <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-    <div class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
-      <h2 class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
+  <div class="bg-[#181818] rounded-2xl border border-[#272727] overflow-hidden">
+    <div class="px-6 py-4 border-b border-[#272727]">
+      <h2 class="app-section-label">
         Intervals (<%= @intervals.count %>)
       </h2>
     </div>
     <% if @intervals.any? %>
-      <table class="min-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
-        <thead class="bg-neutral-50 dark:bg-neutral-950">
+      <div class="overflow-x-auto"><table class="app-table-intervals min-w-full divide-y divide-[#272727]">
+        <thead class="bg-[#131209]">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Time</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Lat / Lon</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Speed</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Battery %</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Gear</th>
+            <th class="px-6 py-3 text-left app-section-label">Time</th>
+            <th class="px-6 py-3 text-left app-section-label">Lat / lon</th>
+            <th class="px-6 py-3 text-left app-section-label">Speed</th>
+            <th class="px-6 py-3 text-left app-section-label">Battery %</th>
+            <th class="px-6 py-3 text-left app-section-label">Gear</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
+        <tbody class="divide-y divide-[#272727]">
           <% @intervals.each do |interval| %>
-            <tr class="bg-white dark:bg-neutral-950 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-neutral-900 dark:text-neutral-100">
+            <tr class="hover:bg-[#131209] transition-colors">
+              <td class="px-6 py-3 whitespace-nowrap text-sm text-white">
                 <%= interval.recorded_at.strftime("%H:%M:%S") %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-xs text-neutral-500 dark:text-neutral-400 font-mono">
+              <td class="px-6 py-3 whitespace-nowrap text-xs text-[#9b9b9b] font-mono">
                 <%= "%.5f, %.5f" % [interval.latitude, interval.longitude] %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-neutral-500 dark:text-neutral-400">
+              <td class="px-6 py-3 whitespace-nowrap text-sm text-[#9b9b9b]">
                 <%= "%.1f km/h" % interval.speed_kmh %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-neutral-500 dark:text-neutral-400">
-                <%= interval.battery_percent.present? ? "#{interval.battery_percent}%" : '—' %>
+              <td class="px-6 py-3 whitespace-nowrap text-sm text-[#9b9b9b]">
+                <%= interval.battery_percent.present? ? "#{interval.battery_percent}%" : 'N/A' %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-neutral-500 dark:text-neutral-400">
-                <%= interval.gear || '—' %>
+              <td class="px-6 py-3 whitespace-nowrap text-sm text-[#9b9b9b]">
+                <%= interval.gear || 'N/A' %>
               </td>
             </tr>
           <% end %>
         </tbody>
-      </table>
+      </table></div>
     <% else %>
       <div class="p-12 text-center">
-        <p class="text-sm text-neutral-500 dark:text-neutral-400">No intervals recorded for this trip.</p>
+        <p class="text-sm text-[#9b9b9b]">No intervals recorded for this trip.</p>
       </div>
     <% end %>
   </div>
