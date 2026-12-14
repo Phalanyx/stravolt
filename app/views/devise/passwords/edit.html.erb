@@ -1,8 +1,8 @@
 <% content_for :title, "Choose a new password | Stravolt" %>
 <div class="mx-auto w-full max-w-md px-4 py-16">
   <p class="app-section-label">Account</p>
-  <h1 class="heading-3 mt-4">Choose a new password.</h1>
-  <p class="body-3 mt-2 text-[#4b5563]">
+  <h1 class="heading-4 mt-4">Choose a new password.</h1>
+  <p class="body-3 mt-2 text-[#9b9b9b]">
     Use a password you have not used for Stravolt before.
   </p>
 
@@ -16,7 +16,7 @@
           <%= f.label :password, "New password", class: "app-label" %>
           <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "app-input" %>
           <% if @minimum_password_length %>
-            <p class="caption-5 mt-2 text-[#6b7280]"><%= @minimum_password_length %> characters minimum.</p>
+            <p class="caption-5 mt-2 text-[#6f6f6f]"><%= @minimum_password_length %> characters minimum.</p>
           <% end %>
         </div>
 
@@ -29,7 +29,7 @@
       </div>
     <% end %>
 
-    <div class="mt-6 border-t border-black pt-6">
+    <div class="mt-6 border-t border-[#272727] pt-6">
       <%= render "devise/shared/links" %>
     </div>
   </div>

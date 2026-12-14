@@ -4,7 +4,7 @@
     <div>
       <h1 class="app-page-title">Dashboard</h1>
       <% if @vehicle && @vehicle.updated_at %>
-        <p class="text-sm text-[#4b5563] mt-0.5">
+        <p class="text-sm text-[#9b9b9b] mt-0.5">
           Updated <%= time_ago_in_words(@vehicle.updated_at) %> ago
         </p>
       <% end %>
@@ -20,20 +20,20 @@
   </div>
 
   <% if @error %>
-    <div class="mb-6 rounded-lg border border-black bg-white p-4">
+    <div class="mb-6 rounded-2xl border border-[#313131] bg-[#181818] p-4">
       <div class="flex items-start gap-3">
-        <svg class="h-4 w-4 text-[#b45309] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="h-4 w-4 text-[#f2c94c] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
         </svg>
-        <p class="text-sm text-[#b45309]"><%= @error %></p>
+        <p class="text-sm text-[#f2c94c]"><%= @error %></p>
       </div>
     </div>
   <% end %>
 
   <% if !current_user.tesla_verified? %>
-    <div class="rounded-lg border border-black bg-white p-6">
+    <div class="rounded-2xl border border-[#272727] bg-[#181818] p-6">
       <h3 class="app-card-title mb-1">Connect your Tesla</h3>
-      <p class="text-sm text-[#4b5563] mb-4">Connect your Tesla account to see live vehicle stats and data.</p>
+      <p class="text-sm text-[#9b9b9b] mb-4">Connect your Tesla account to see live vehicle stats and data.</p>
       <%= link_to "Go to settings", settings_path,
             class: "app-button app-button-primary" %>
     </div>
@@ -50,8 +50,8 @@
     </div>
 
   <% elsif @vehicle %>
-    <div class="rounded-lg border border-black bg-white p-12 text-center">
-      <p class="text-sm text-[#4b5563]">No vehicle data yet.</p>
+    <div class="rounded-2xl border border-[#272727] bg-[#181818] p-12 text-center">
+      <p class="text-sm text-[#9b9b9b]">No vehicle data yet.</p>
       <%= link_to "Refresh data", dashboard_path(refresh: true),
             class: "mt-4 app-button app-button-primary" %>
     </div>

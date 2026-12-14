@@ -3,7 +3,7 @@
   <div class="flex flex-col items-start gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <h1 class="app-page-title">Telemetry errors</h1>
-      <p class="text-sm text-[#4b5563] mt-0.5">
+      <p class="text-sm text-[#9b9b9b] mt-0.5">
         <%= @vehicle.display_name || 'Tesla' %> · <span class="font-mono text-xs"><%= @vehicle.vin %></span>
       </p>
     </div>
@@ -18,50 +18,50 @@
   <% vehicle_errors = @errors&.dig('response', 'errors') %>
 
   <% if @errors&.dig('error') %>
-    <div class="rounded-lg border border-black bg-white p-4">
-      <p class="text-sm text-[#dc2626]">Error fetching data: <%= @errors['error'] %></p>
+    <div class="rounded-2xl border border-[#313131] bg-[#181818] p-4">
+      <p class="text-sm text-[#ff8a8a]">Error fetching data: <%= @errors['error'] %></p>
     </div>
 
   <% elsif vehicle_errors&.any? %>
     <div class="space-y-3">
       <% vehicle_errors.each do |error| %>
-        <div class="bg-white rounded-lg border border-black p-6">
+        <div class="bg-[#181818] rounded-2xl border border-[#272727] p-6">
           <div class="flex items-start justify-between mb-3">
             <span class="app-badge app-badge-danger">
               <%= error['error_type'] || 'Unknown' %>
             </span>
-            <span class="text-xs text-[#6b7280]">
+            <span class="text-xs text-[#6f6f6f]">
               <%= error['created_at'] ? Time.parse(error['created_at']).strftime('%Y-%m-%d %H:%M:%S UTC') : 'N/A' %>
             </span>
           </div>
 
           <% if error['message'] %>
-            <p class="text-sm text-[#111827]"><%= error['message'] %></p>
+            <p class="text-sm text-[#e5e5e5]"><%= error['message'] %></p>
           <% end %>
 
           <% if error['details'] %>
-            <div class="mt-3 pt-3 border-t border-black">
-              <p class="text-xs font-medium text-[#4b5563] mb-2">Details</p>
-              <pre class="text-xs text-[#4b5563] bg-black/[0.04] rounded-lg p-3 overflow-x-auto"><%= JSON.pretty_generate(error['details']) %></pre>
+            <div class="mt-3 pt-3 border-t border-[#272727]">
+              <p class="text-xs font-medium text-[#9b9b9b] mb-2">Details</p>
+              <pre class="text-xs text-[#9b9b9b] bg-black rounded-lg p-3 overflow-x-auto"><%= JSON.pretty_generate(error['details']) %></pre>
             </div>
           <% end %>
         </div>
       <% end %>
     </div>
 
-    <div class="mt-4 rounded-lg border border-black bg-white px-6 py-3">
-      <p class="text-sm text-[#4b5563]">
-        Total: <span class="font-semibold text-[#111827]"><%= vehicle_errors.size %></span> errors
+    <div class="mt-4 rounded-2xl border border-[#272727] bg-[#181818] px-6 py-3">
+      <p class="text-sm text-[#9b9b9b]">
+        Total: <span class="font-semibold text-white"><%= vehicle_errors.size %></span> errors
       </p>
     </div>
 
   <% else %>
-    <div class="rounded-lg border border-black bg-white p-12 text-center">
-      <svg class="mx-auto h-10 w-10 text-[#15803d] mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <div class="rounded-2xl border border-[#272727] bg-[#181818] p-12 text-center">
+      <svg class="mx-auto h-10 w-10 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
-      <p class="text-sm font-medium text-[#111827] mb-1">No errors</p>
-      <p class="text-sm text-[#4b5563]">No telemetry errors found for this vehicle.</p>
+      <p class="text-sm font-medium text-white mb-1">No errors</p>
+      <p class="text-sm text-[#9b9b9b]">No telemetry errors found for this vehicle.</p>
     </div>
   <% end %>
 </div>

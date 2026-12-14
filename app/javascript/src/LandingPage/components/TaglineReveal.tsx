@@ -16,10 +16,10 @@ export default function TaglineReveal() {
   );
 
   return (
-    <section className="bg-black px-4 py-20 text-white sm:px-6 md:py-24">
+    <section className="bg-[#131209] px-4 py-20 md:py-24">
       <div className="mx-auto w-full max-w-6xl">
-        <p className="mono-label text-white/55">Stravolt, in one line</p>
-        <h2 className="section-heading mt-4 max-w-[680px]">
+        <p className="caption-3 uppercase tracking-[0.16em] text-[#c9f24d]">Stravolt, in one line</p>
+        <h2 className="section-heading mt-4 max-w-[680px] text-white">
           {lines.map((line, lineIndex) => (
             <span key={lineIndex} className="block">
               {line.map(({ word, index }, indexInLine) => (

@@ -1,52 +1,49 @@
 /* Authenticated app shell and components.
-   Values intentionally match the blank-canvas design system. */
+   Values intentionally match the landing page design system. */
 
 .app-page-title {
-  font-size: 2rem;
+  font-size: 1.875rem;
   line-height: 2.25rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  color: #111827;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
   text-wrap: balance;
 }
 
 .app-card-title {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 500;
-  letter-spacing: -0.012em;
-  color: #111827;
+  color: #ffffff;
 }
 
 .app-section-label {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
   line-height: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6b7280;
+  color: #6f6f6f;
 }
 
 .app-value {
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
-  color: #111827;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
 .app-meta {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: #4b5563;
+  color: #9b9b9b;
 }
 
 .app-card {
-  border: 1px solid #000000;
-  border-radius: 8px;
-  background: #ffffff;
+  border: 1px solid #272727;
+  border-radius: 16px;
+  background: #181818;
 }
 
 .app-card-header {
@@ -54,8 +51,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 24px;
-  border-bottom: 1px solid rgb(17 24 39 / 12%);
+  padding: 24px;
+  border-bottom: 1px solid #272727;
 }
 
 .app-card-body {
@@ -69,43 +66,39 @@
 .app-input {
   display: block;
   width: 100%;
-  border: 1px solid #000000;
-  border-radius: 999px;
-  background: #ffffff;
-  padding: 10px 16px;
-  color: #111827;
-  font-size: 0.9375rem;
+  border: 1px solid #313131;
+  border-radius: 8px;
+  background: #000000;
+  padding: 8px 12px;
+  color: #ffffff;
+  font-size: 1rem;
   line-height: 1.5rem;
   transition:
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .app-input::placeholder {
-  color: #9ca3af;
+  color: #6f6f6f;
 }
 
 .app-input:focus {
   outline: none;
-  border-color: #000000;
-  box-shadow: 0 0 0 3px rgb(0 0 0 / 12%);
+  border-color: #c9f24d;
+  box-shadow: 0 0 0 2px rgb(201 242 77 / 20%);
 }
 
 .app-input[aria-invalid="true"] {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+  border-color: #f87171;
 }
 
 .app-label {
   display: block;
-  margin-bottom: 6px;
-  color: #4b5563;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.6875rem;
+  margin-bottom: 8px;
+  color: #9b9b9b;
+  font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .app-button {
@@ -113,18 +106,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 999px;
-  padding: 10px 20px;
+  border-radius: 8px;
+  padding: 8px 12px;
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
   transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .app-button:active {
@@ -132,70 +123,60 @@
 }
 
 .app-button-primary {
-  border: 1px solid #000000;
-  background: #000000;
-  color: #ffffff;
+  background: #c9f24d;
+  color: #000000;
 }
 
 .app-button-primary:hover {
-  background: #1f2937;
-  border-color: #1f2937;
+  filter: brightness(1.05);
 }
 
 .app-button-secondary {
-  border: 1px solid #000000;
+  border: 1px solid #313131;
   background: transparent;
-  color: #111827;
-}
-
-.app-button-secondary:hover {
-  background: #000000;
   color: #ffffff;
 }
 
+.app-button-secondary:hover {
+  background: #1f1f1f;
+}
+
 .app-button-danger {
-  border: 1px solid #dc2626;
   background: #dc2626;
   color: #ffffff;
 }
 
 .app-button-danger:hover {
-  background: #b91c1c;
-  border-color: #b91c1c;
+  filter: brightness(1.05);
 }
 
 .app-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  border: 1px solid rgb(17 24 39 / 15%);
+  gap: 8px;
+  border: 1px solid #313131;
   border-radius: 999px;
-  background: #ffffff;
-  padding: 3px 10px;
+  background: #1f1f1f;
+  padding: 4px 8px;
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .app-badge-success {
-  border-color: rgb(22 163 74 / 35%);
-  color: #15803d;
+  color: #8ee38e;
 }
 
 .app-badge-warning {
-  border-color: rgb(217 119 6 / 35%);
-  color: #b45309;
+  color: #f2c94c;
 }
 
 .app-badge-danger {
-  border-color: rgb(220 38 38 / 35%);
-  color: #dc2626;
+  color: #ff8a8a;
 }
 
 .app-badge-neutral {
-  border-color: rgb(17 24 39 / 18%);
-  color: #4b5563;
+  color: #9b9b9b;
 }
 
 .app-dot {
@@ -203,7 +184,6 @@
   height: 6px;
   border-radius: 999px;
   flex-shrink: 0;
-  background: currentColor;
 }
 
 .app-table {
@@ -213,17 +193,15 @@
 }
 
 .app-table thead {
-  background: transparent;
+  background: #131209;
 }
 
 .app-table th {
   padding: 12px 24px;
-  border-bottom: 1px solid #000000;
-  color: #6b7280;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.6875rem;
+  color: #6f6f6f;
+  font-size: 0.75rem;
   line-height: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -231,23 +209,23 @@
 
 .app-table td {
   padding: 16px 24px;
-  border-top: 1px solid rgb(17 24 39 / 10%);
-  color: #4b5563;
+  border-top: 1px solid #272727;
+  color: #9b9b9b;
   font-size: 0.875rem;
   line-height: 1.25rem;
   vertical-align: middle;
 }
 
 .app-table tbody tr {
-  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .app-table tbody tr:hover {
-  background: rgb(17 24 39 / 3%);
+  background: #131209;
 }
 
 .app-table .app-table-strong {
-  color: #111827;
+  color: #ffffff;
 }
 
 .app-table .app-table-actions {
@@ -263,36 +241,31 @@
 }
 
 .app-empty-icon {
-  color: #9ca3af;
+  color: #6f6f6f;
 }
 
 .app-nav-link {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-radius: 999px;
-  padding: 10px 14px;
-  color: #4b5563;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #9b9b9b;
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
   transition:
-    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .app-nav-link:hover {
-  background: rgb(17 24 39 / 6%);
-  color: #111827;
-}
-
-.app-nav-link-active {
-  background: #000000;
+  background: #181818;
   color: #ffffff;
 }
 
-.app-nav-link-active:hover {
-  background: #111827;
+.app-nav-link-active {
+  background: #1f1f1f;
   color: #ffffff;
 }
 
@@ -305,7 +278,7 @@
   width: 4px;
   height: 4px;
   border-radius: 999px;
-  background: currentColor;
+  background: #c9f24d;
 }
 
 .app-sidebar-backdrop {
@@ -317,65 +290,65 @@
 }
 
 .app-modal {
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid #000000;
-  color: #111827;
+  border-radius: 16px;
+  background: #181818;
+  border: 1px solid #272727;
+  color: #ffffff;
 }
 
 .app-code {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: 0.75rem;
   line-height: 1rem;
-  color: #4b5563;
+  color: #9b9b9b;
 }
 
 .app-divider {
-  border-top: 1px solid rgb(17 24 39 / 12%);
+  border-top: 1px solid #272727;
 }
 
 .app-error {
-  border: 1px solid rgb(220 38 38 / 40%);
-  border-radius: 8px;
-  background: #ffffff;
+  border: 1px solid #7f1d1d;
+  border-radius: 12px;
+  background: #181818;
   padding: 16px;
-  color: #b91c1c;
+  color: #ff8a8a;
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
 
 /* Toast surfaces are generated by the Stimulus controller, so align them here. */
 .landing-root .toast-item > span {
-  background: #ffffff;
-  border-color: #000000;
-  color: #111827;
+  background: #181818;
+  border-color: #272727;
+  color: #ffffff;
 }
 
 .landing-root .toast-item .text-neutral-800,
 .landing-root .toast-item .text-neutral-900 {
-  color: #111827;
+  color: #ffffff;
 }
 
 .landing-root .toast-item .text-neutral-500,
 .landing-root .toast-item .text-neutral-600 {
-  color: #4b5563;
+  color: #9b9b9b;
 }
 
 .landing-root .toast-item [data-toast-id]:hover {
-  background: rgb(17 24 39 / 6%);
-  color: #111827;
+  background: #272727;
+  color: #ffffff;
 }
 
 .landing-root .toast-item button[data-action-type="secondary"] {
-  border-color: #000000;
-  background: #ffffff;
-  color: #111827;
+  border-color: #313131;
+  background: #1f1f1f;
+  color: #ffffff;
 }
 
 .landing-root .toast-item button[data-action-type="primary"] {
-  border-color: #000000;
-  background: #000000;
-  color: #ffffff;
+  border-color: #c9f24d;
+  background: #c9f24d;
+  color: #000000;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -395,7 +368,7 @@ number-flow {
 }
 
 .landing-root {
-  scrollbar-color: #111827 #ffffff;
+  scrollbar-color: #313131 #000000;
   scrollbar-width: thin;
 }
 
@@ -405,24 +378,20 @@ number-flow {
 }
 
 .landing-root ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: #000000;
 }
 
 .landing-root ::-webkit-scrollbar-thumb {
-  background: #111827;
+  background: #313131;
   border-radius: 999px;
 }
 
 @media (max-width: 640px) {
   .app-table-trips {
-    min-width: 640px;
+    min-width: 720px;
   }
 
   .app-table-intervals {
     min-width: 560px;
   }
-}
-
-.landing-root .toast-item > span {
-  box-shadow: none;
 }

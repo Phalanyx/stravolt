@@ -49,7 +49,7 @@ export default function LandingPage(props: LandingProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827]">
+    <div className="min-h-screen bg-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

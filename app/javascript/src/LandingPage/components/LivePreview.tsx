@@ -67,38 +67,38 @@ export default function LivePreview() {
       <div
         role="img"
         aria-label="Stravolt dashboard preview showing 68 kilometers per hour, 74 percent battery, gear D, and a current trip of 18.4 kilometers."
-        className="rounded-[8px] border border-black bg-black p-2"
+        className="rounded-2xl border border-[#272727] bg-[#131209] p-2"
       >
-        <div className="rounded-[6px] p-6 text-white">
+        <div className="rounded-lg bg-[#181818] p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="body-4">Model 3 Long Range</p>
-              <p className="caption-2 mt-1 text-white/55">Preview with sample data</p>
+              <p className="body-4 text-white">Model 3 Long Range</p>
+              <p className="caption-5 mt-1 text-[#6f6f6f]">Preview with sample data</p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-2.5 py-1">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
-              <span className="mono-label text-white">Live</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#313131] bg-[#1f1f1f] px-2 py-1">
+              <span className="live-dot h-1 w-1 rounded-full bg-[#c9f24d]" aria-hidden="true" />
+              <span className="caption-4 text-[#c9f24d]">Live</span>
             </span>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-6">
             <div className="flex items-end gap-2">
-              <span className="display-1">{speed}</span>
-              <span className="title-3 pb-1 text-white/55">km/h</span>
+              <span className="display-1 text-white">{speed}</span>
+              <span className="title-3 pb-1 text-[#9b9b9b]">km/h</span>
             </div>
-            <p className="mono-label mt-2 text-white/50">Vehicle speed</p>
+            <p className="caption-5 mt-1 text-[#6f6f6f]">Vehicle speed</p>
           </div>
 
           <svg
             viewBox="0 0 240 48"
-            className="mt-4 h-12 w-full"
+            className="mt-3 h-12 w-full"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             <polyline
               points={points}
               fill="none"
-              stroke="#ffffff"
+              stroke="#c9f24d"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -108,71 +108,74 @@ export default function LivePreview() {
               cx={lastPoint[0]}
               cy={lastPoint[1]}
               r="3"
-              fill="#ffffff"
+              fill="#c9f24d"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
 
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <div className="rounded-[6px] border border-white/15 p-4">
-              <div className="flex items-center gap-2 text-white/55">
+          <div className="mt-6 grid grid-cols-2 gap-4">
+            <div className="rounded-lg bg-[#1f1f1f] p-4">
+              <div className="flex items-center gap-2 text-[#9b9b9b]">
                 <BatteryCharging size={14} aria-hidden="true" />
-                <span className="mono-label">Battery</span>
+                <span className="caption-5">Battery</span>
               </div>
-              <p className="title-2 mt-2 tabular-nums">{battery}%</p>
-              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/20">
-                <div className="h-1 rounded-full bg-white" style={{ width: `${battery}%` }} />
+              <p className="title-2 mt-2 text-white tabular-nums">{battery}%</p>
+              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#313131]">
+                <div
+                  className="h-1 rounded-full bg-[#c9f24d]"
+                  style={{ width: `${battery}%` }}
+                />
               </div>
             </div>
 
-            <div className="rounded-[6px] border border-white/15 p-4">
-              <div className="flex items-center gap-2 text-white/55">
+            <div className="rounded-lg bg-[#1f1f1f] p-4">
+              <div className="flex items-center gap-2 text-[#9b9b9b]">
                 <RoadHorizon size={14} aria-hidden="true" />
-                <span className="mono-label">Range</span>
+                <span className="caption-5">Range</span>
               </div>
-              <p className="title-2 mt-2 tabular-nums">{range} km</p>
+              <p className="title-2 mt-2 text-white tabular-nums">{range} km</p>
             </div>
 
-            <div className="rounded-[6px] border border-white/15 p-4">
-              <div className="flex items-center gap-2 text-white/55">
+            <div className="rounded-lg bg-[#1f1f1f] p-4">
+              <div className="flex items-center gap-2 text-[#9b9b9b]">
                 <GearSix size={14} aria-hidden="true" />
-                <span className="mono-label">Gear</span>
+                <span className="caption-5">Gear</span>
               </div>
-              <p className="title-2 mt-2">D</p>
+              <p className="title-2 mt-2 text-white">D</p>
             </div>
 
-            <div className="rounded-[6px] border border-white/15 p-4">
-              <div className="flex items-center gap-2 text-white/55">
+            <div className="rounded-lg bg-[#1f1f1f] p-4">
+              <div className="flex items-center gap-2 text-[#9b9b9b]">
                 <MapPin size={14} aria-hidden="true" />
-                <span className="mono-label">Location</span>
+                <span className="caption-5">Location</span>
               </div>
-              <p className="title-2 mt-2 truncate">Queen St W</p>
+              <p className="title-2 mt-2 truncate text-white">Queen St W</p>
             </div>
           </div>
 
-          <div className="mt-3 rounded-[6px] border border-white/15 p-4">
+          <div className="mt-4 rounded-lg bg-[#1f1f1f] p-4">
             <div className="flex items-center justify-between">
-              <span className="mono-label text-white/55">Current trip</span>
-              <span className="caption-2 text-white/55">24 min</span>
+              <span className="caption-4 text-[#9b9b9b]">Current trip</span>
+              <span className="caption-4 text-[#6f6f6f]">24 min</span>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-4">
+            <div className="mt-3 grid grid-cols-3 gap-4">
               <div>
-                <p className="mono-label text-white/55">Distance</p>
-                <p className="body-4 mt-1.5 tabular-nums">18.4 km</p>
+                <p className="caption-5 text-[#6f6f6f]">Distance</p>
+                <p className="body-4 mt-1 text-white tabular-nums">18.4 km</p>
               </div>
               <div>
-                <p className="mono-label text-white/55">Battery</p>
-                <p className="body-4 mt-1.5 tabular-nums">8%</p>
+                <p className="caption-5 text-[#6f6f6f]">Battery</p>
+                <p className="body-4 mt-1 text-white tabular-nums">8%</p>
               </div>
               <div>
-                <p className="mono-label text-white/55">Average</p>
-                <p className="body-4 mt-1.5 tabular-nums">46 km/h</p>
+                <p className="caption-5 text-[#6f6f6f]">Average</p>
+                <p className="body-4 mt-1 text-white tabular-nums">46 km/h</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <figcaption className="caption-2 mt-3 text-[#6b7280]">
+      <figcaption className="caption-5 mt-3 text-[#6f6f6f]">
         Preview with sample data from a Model 3 Long Range.
       </figcaption>
     </figure>

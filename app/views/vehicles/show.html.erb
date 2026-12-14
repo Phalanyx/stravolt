@@ -5,9 +5,9 @@
       <h1 class="app-page-title">
         <%= @vehicle.display_name || 'Tesla' %>
       </h1>
-      <p class="text-xs text-[#4b5563] mt-0.5 font-mono"><%= @vehicle.vin %></p>
+      <p class="text-xs text-[#9b9b9b] mt-0.5 font-mono"><%= @vehicle.vin %></p>
       <% if @vehicle.updated_at %>
-        <p class="text-xs text-[#6b7280] mt-0.5">
+        <p class="text-xs text-[#6f6f6f] mt-0.5">
           Updated <%= time_ago_in_words(@vehicle.updated_at) %> ago
         </p>
       <% end %>
@@ -21,26 +21,26 @@
   </div>
 
   <%# Telemetry card %>
-  <div class="bg-white rounded-lg border border-black p-6 mb-4">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="bg-[#181818] rounded-2xl border border-[#272727] p-6 mb-4">
+    <div class="flex items-center justify-between">
       <div>
         <h2 class="app-section-label mb-1">Telemetry streaming</h2>
         <% if @vehicle.telemetry_active %>
-          <span class="inline-flex items-center gap-2 text-sm font-medium text-[#15803d]">
-            <span class="h-1 w-1 rounded-full bg-[#16a34a] animate-pulse"></span>
+          <span class="inline-flex items-center gap-2 text-sm font-medium text-[#8ee38e]">
+            <span class="h-1 w-1 rounded-full bg-green-500 animate-pulse"></span>
             <%= @vehicle.telemetry_status %>
           </span>
         <% else %>
-          <span class="text-sm text-[#4b5563]">Inactive</span>
+          <span class="text-sm text-[#9b9b9b]">Inactive</span>
         <% end %>
         <% if @vehicle.telemetry_configured_at %>
-          <p class="text-xs text-[#6b7280] mt-1">
+          <p class="text-xs text-[#6f6f6f] mt-1">
             Configured <%= time_ago_in_words(@vehicle.telemetry_configured_at) %> ago
           </p>
         <% end %>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <div class="flex gap-2">
         <%= link_to "Check errors", errors_vehicle_telemetry_path(@vehicle),
               class: "app-button app-button-secondary" %>
 
@@ -50,10 +50,10 @@
                     class="app-button app-button-danger">
               Stop telemetry
             </button>
-            <dialog class="modal rounded-lg border border-black p-0" data-modal-target="dialog" data-action="click->modal#backdropClose">
-              <div class="bg-white rounded-lg p-6 w-full max-w-sm">
+            <dialog class="modal rounded-2xl p-0" data-modal-target="dialog" data-action="click->modal#backdropClose">
+              <div class="bg-[#181818] rounded-2xl p-6 w-full max-w-sm">
                 <h3 class="app-card-title mb-2">Stop telemetry?</h3>
-                <p class="text-sm text-[#4b5563] mb-6">This will stop the telemetry stream for this vehicle.</p>
+                <p class="text-sm text-[#9b9b9b] mb-6">This will stop the telemetry stream for this vehicle.</p>
                 <div class="flex gap-2 justify-end">
                   <button data-action="click->modal#close"
                           class="app-button app-button-secondary">
@@ -73,8 +73,8 @@
     </div>
 
     <% if @vehicle.telemetry_config %>
-      <div class="mt-4 pt-4 border-t border-black">
-        <p class="text-xs text-[#4b5563]">
+      <div class="mt-4 pt-4 border-t border-[#272727]">
+        <p class="text-xs text-[#9b9b9b]">
           Streaming to: <span class="font-mono"><%= @vehicle.telemetry_config['hostname'] %>:<%= @vehicle.telemetry_config['port'] %></span>
         </p>
       </div>
@@ -82,50 +82,50 @@
   </div>
 
   <%# Recent trips %>
-  <div class="bg-white rounded-lg border border-black overflow-hidden mb-4">
-    <div class="flex items-center justify-between px-6 py-4 border-b border-black">
+  <div class="bg-[#181818] rounded-2xl border border-[#272727] overflow-hidden mb-4">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[#272727]">
       <h2 class="app-section-label">Recent trips</h2>
       <%= link_to "View all", vehicle_trips_path(@vehicle),
-            class: "text-xs font-medium text-[#4b5563] hover:text-[#111827] transition-colors" %>
+            class: "text-xs font-medium text-[#9b9b9b] hover:text-white transition-colors" %>
     </div>
 
     <% if @recent_trips.any? %>
-      <div class="overflow-x-auto"><table class="app-table-trips min-w-full divide-y divide-black/10">
-        <thead class="bg-black/[0.03]">
+      <div class="overflow-x-auto"><table class="app-table-trips min-w-full divide-y divide-[#272727]">
+        <thead class="bg-[#131209]">
           <tr>
-            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Date</th>
-            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Duration</th>
-            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Distance</th>
-            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Battery</th>
-            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Status</th>
-            <th class="px-3 py-3 sm:px-6"></th>
+            <th class="px-6 py-3 text-left app-section-label">Date</th>
+            <th class="px-6 py-3 text-left app-section-label">Duration</th>
+            <th class="px-6 py-3 text-left app-section-label">Distance</th>
+            <th class="px-6 py-3 text-left app-section-label">Battery</th>
+            <th class="px-6 py-3 text-left app-section-label">Status</th>
+            <th class="px-6 py-3"></th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-black/10">
+        <tbody class="divide-y divide-[#272727]">
           <% @recent_trips.each do |trip| %>
-            <tr class="hover:bg-black/[0.03] transition-colors">
-              <td class="px-3 py-3 sm:px-6 text-sm text-[#111827] whitespace-nowrap">
+            <tr class="hover:bg-[#131209] transition-colors">
+              <td class="px-6 py-3 text-sm text-white whitespace-nowrap">
                 <%= trip.started_at.strftime("%b %-d, %Y %H:%M") %>
               </td>
-              <td class="px-3 py-3 sm:px-6 text-sm text-[#4b5563] whitespace-nowrap">
+              <td class="px-6 py-3 text-sm text-[#9b9b9b] whitespace-nowrap">
                 <%= trip.duration_formatted || 'N/A' %>
               </td>
-              <td class="px-3 py-3 sm:px-6 text-sm text-[#4b5563] whitespace-nowrap">
+              <td class="px-6 py-3 text-sm text-[#9b9b9b] whitespace-nowrap">
                 <%= trip.distance_km.present? ? ("%.2f km" % trip.distance_km) : 'N/A' %>
               </td>
-              <td class="px-3 py-3 sm:px-6 text-sm text-[#4b5563] whitespace-nowrap">
+              <td class="px-6 py-3 text-sm text-[#9b9b9b] whitespace-nowrap">
                 <%= trip.battery_consumed_percent.present? ? ("%.1f%%" % trip.battery_consumed_percent) : 'N/A' %>
               </td>
-              <td class="px-3 py-3 sm:px-6 whitespace-nowrap">
+              <td class="px-6 py-3 whitespace-nowrap">
                 <% if trip.trip_status == 'completed' %>
                   <span class="app-badge app-badge-success">Completed</span>
                 <% else %>
                   <span class="app-badge app-badge-warning">In progress</span>
                 <% end %>
               </td>
-              <td class="px-3 py-3 sm:px-6 text-right whitespace-nowrap">
+              <td class="px-6 py-3 text-right whitespace-nowrap">
                 <%= link_to "View", vehicle_trip_path(@vehicle, trip),
-                      class: "text-xs font-medium text-[#4b5563] hover:text-[#111827] transition-colors" %>
+                      class: "text-xs font-medium text-[#9b9b9b] hover:text-white transition-colors" %>
               </td>
             </tr>
           <% end %>
@@ -133,7 +133,7 @@
       </table></div>
     <% else %>
       <div class="px-6 py-10 text-center">
-        <p class="text-sm text-[#4b5563]">No trips recorded yet.</p>
+        <p class="text-sm text-[#9b9b9b]">No trips recorded yet.</p>
       </div>
     <% end %>
   </div>

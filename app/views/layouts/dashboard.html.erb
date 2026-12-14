@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Stravolt">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#000000">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -15,10 +14,9 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-    <link rel="preload" href="<%= asset_path("open-sans-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<%= asset_path("jetbrains-mono-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("manrope-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
 
-    <%= render "shared/fonts" %>
+    <%= render "shared/manrope" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "landing", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "app", "data-turbo-track": "reload" %>
@@ -40,7 +38,7 @@
     <% end %>
   </head>
 
-  <body class="landing-root flex h-screen overflow-hidden bg-white text-[#111827]">
+  <body class="landing-root flex h-screen overflow-hidden">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <%= render "shared/toast_container" %>
@@ -73,17 +71,17 @@
 
     <div data-controller="sidebar" class="flex h-screen w-full overflow-hidden">
       <details data-sidebar-target="desktopSidebar"
-               class="hidden h-full flex-col overflow-hidden border-r border-black bg-white md:flex">
+               class="hidden h-full flex-col overflow-hidden border-r border-[#272727] bg-black md:flex">
         <summary class="list-none"></summary>
         <div data-sidebar-target="desktopContent" class="flex h-full w-64 min-w-[256px] flex-col"></div>
       </details>
 
       <div data-sidebar-target="mobileSidebar" class="fixed inset-0 z-[60] hidden md:hidden">
         <div data-sidebar-target="mobileBackdrop"
-             class="app-sidebar-backdrop absolute inset-0 bg-black/40"
+             class="app-sidebar-backdrop absolute inset-0 bg-black/70"
              style="opacity: 0;"></div>
         <div data-sidebar-target="mobilePanel"
-             class="app-sidebar-panel absolute inset-y-0 left-0 flex w-72 flex-col border-r border-black bg-white"
+             class="app-sidebar-panel absolute inset-y-0 left-0 flex w-72 flex-col border-r border-[#272727] bg-black"
              style="transform: translateX(-100%);">
           <div data-sidebar-target="sharedContent" class="flex h-full flex-col"></div>
         </div>
@@ -91,9 +89,9 @@
 
       <template data-sidebar-target="contentTemplate">
         <nav class="flex h-full flex-col" aria-label="Dashboard">
-          <div class="flex h-16 shrink-0 items-center justify-between border-b border-black px-4">
-            <%= link_to root_path, class: "inline-flex items-center gap-2 rounded-full text-[#111827]", aria: { label: "Stravolt home" } do %>
-              <span class="flex h-7 w-7 items-center justify-center rounded-md bg-black text-white">
+          <div class="flex h-16 shrink-0 items-center justify-between border-b border-[#272727] px-4">
+            <%= link_to root_path, class: "inline-flex items-center gap-2 rounded-lg text-white", aria: { label: "Stravolt home" } do %>
+              <span class="flex h-6 w-6 items-center justify-center rounded-md border border-[#313131] bg-[#181818] text-[#c9f24d]">
                 <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true">
                   <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17Z"/>
                 </svg>
@@ -101,7 +99,7 @@
               <span class="title-2">Stravolt</span>
             <% end %>
             <button data-action="click->sidebar#close"
-                    class="inline-flex h-9 w-9 cursor-w-resize items-center justify-center rounded-full border border-black text-[#111827] transition-colors duration-200 hover:bg-black hover:text-white"
+                    class="inline-flex h-8 w-8 cursor-w-resize items-center justify-center rounded-lg text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#181818] hover:text-white"
                     aria-label="Collapse sidebar">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M15 18l-6-6 6-6"/>
@@ -111,8 +109,7 @@
 
           <div class="flex-1 space-y-1 overflow-y-auto px-3 py-4">
             <a href="<%= dashboard_path %>"
-               class="app-nav-link <%= current_page?(dashboard_path) ? 'app-nav-link-active' : '' %>"
-               <%= 'aria-current="page"'.html_safe if current_page?(dashboard_path) %>>
+               class="app-nav-link <%= current_page?(dashboard_path) ? 'app-nav-link-active' : '' %>">
               <span class="app-nav-dot" aria-hidden="true"></span>
               <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
@@ -121,8 +118,7 @@
             </a>
 
             <a href="<%= vehicles_path %>"
-               class="app-nav-link <%= current_page?(vehicles_path) || request.path.start_with?('/vehicles') ? 'app-nav-link-active' : '' %>"
-               <%= 'aria-current="page"'.html_safe if request.path.start_with?('/vehicles') %>>
+               class="app-nav-link <%= current_page?(vehicles_path) || request.path.start_with?('/vehicles') ? 'app-nav-link-active' : '' %>">
               <span class="app-nav-dot" aria-hidden="true"></span>
               <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 17H3a2 2 0 01-2-2V9a2 2 0 012-2h2m14 10h2a2 2 0 002-2V9a2 2 0 00-2-2h-2m-9 8h6m-8-4h10M7 7l2-4h6l2 4"/>
@@ -131,8 +127,7 @@
             </a>
 
             <a href="<%= settings_path %>"
-               class="app-nav-link <%= current_page?(settings_path) || request.path.start_with?('/users/edit') ? 'app-nav-link-active' : '' %>"
-               <%= 'aria-current="page"'.html_safe if current_page?(settings_path) || request.path.start_with?('/users/edit') %>>
+               class="app-nav-link <%= current_page?(settings_path) || request.path.start_with?('/users/edit') ? 'app-nav-link-active' : '' %>">
               <span class="app-nav-dot" aria-hidden="true"></span>
               <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
@@ -141,7 +136,7 @@
             </a>
           </div>
 
-          <div class="shrink-0 space-y-2 border-t border-black px-3 py-4">
+          <div class="shrink-0 space-y-2 border-t border-[#272727] px-3 py-4">
             <a href="<%= root_path %>" class="app-nav-link">
               <span class="app-nav-dot" aria-hidden="true"></span>
               <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -151,28 +146,28 @@
             </a>
 
             <div class="px-3 py-2">
-              <p class="caption-5 truncate text-[#6b7280]"><%= current_user&.email %></p>
+              <p class="caption-5 truncate text-[#6f6f6f]"><%= current_user&.email %></p>
               <%= button_to "Sign out", destroy_user_session_path, method: :delete,
-                    class: "mt-2 caption-2 text-[#4b5563] transition-colors duration-200 hover:text-black" %>
+                    class: "mt-2 caption-2 text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
             </div>
           </div>
         </nav>
       </template>
 
       <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header class="flex h-16 shrink-0 items-center gap-2 border-b border-black bg-white px-4 sm:px-6">
+        <header class="flex h-16 shrink-0 items-center gap-2 border-b border-[#272727] bg-black px-4 sm:px-6">
           <button data-action="click->sidebar#openMobile"
-                  class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black text-[#111827] transition-colors duration-200 hover:bg-black hover:text-white md:hidden"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#181818] hover:text-white md:hidden"
                   aria-label="Open navigation">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
             </svg>
           </button>
 
           <button data-action="click->sidebar#toggle"
-                  class="hidden h-9 w-9 items-center justify-center rounded-full border border-black text-[#111827] transition-colors duration-200 hover:bg-black hover:text-white md:inline-flex"
+                  class="hidden h-8 w-8 items-center justify-center rounded-lg text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#181818] hover:text-white md:inline-flex"
                   aria-label="Toggle sidebar">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
             </svg>
           </button>
@@ -180,14 +175,14 @@
           <span class="title-2 md:hidden">Stravolt</span>
 
           <div class="ml-auto flex items-center gap-3">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black caption-3 text-white">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[#313131] bg-[#1f1f1f] caption-3 text-[#c9f24d]">
               <%= current_user&.email&.first&.upcase %>
             </span>
-            <span class="caption-5 hidden max-w-[180px] truncate text-[#6b7280] sm:inline"><%= current_user&.email %></span>
+            <span class="caption-5 hidden max-w-[180px] truncate text-[#6f6f6f] sm:inline"><%= current_user&.email %></span>
           </div>
         </header>
 
-        <main id="main" class="flex-1 overflow-auto bg-white">
+        <main id="main" class="flex-1 overflow-auto bg-black">
           <div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 md:py-8">
             <%= yield %>
           </div>

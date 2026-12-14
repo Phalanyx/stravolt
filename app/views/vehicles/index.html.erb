@@ -5,31 +5,31 @@
   </div>
 
   <% if @vehicles.empty? %>
-    <div class="rounded-lg border border-black bg-white p-12 text-center">
-      <svg class="mx-auto h-10 w-10 text-[#9ca3af] mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <div class="rounded-2xl border border-[#272727] bg-[#181818] p-12 text-center">
+      <svg class="mx-auto h-10 w-10 text-[#313131] mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 17H3a2 2 0 01-2-2V9a2 2 0 012-2h2m14 10h2a2 2 0 002-2V9a2 2 0 00-2-2h-2m-9 8h6m-8-4h10M7 7l2-4h6l2 4"/>
       </svg>
       <h3 class="app-card-title mb-1">No vehicles found</h3>
-      <p class="text-sm text-[#4b5563]">Your vehicles will appear here once synced from your Tesla account.</p>
+      <p class="text-sm text-[#9b9b9b]">Your vehicles will appear here once synced from your Tesla account.</p>
       <%= link_to "Open settings", settings_path, class: "app-button app-button-secondary mt-4" %>
     </div>
 
   <% else %>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       <% @vehicles.each do |vehicle| %>
-        <div class="bg-white rounded-lg border border-black p-6 hover:bg-black/[0.02] transition-colors">
+        <div class="bg-[#181818] rounded-2xl border border-[#272727] p-6 hover:border-[#313131] transition-colors">
           <div class="flex justify-between items-start mb-4">
             <div>
               <h2 class="app-card-title">
                 <%= vehicle.display_name || 'Tesla' %>
               </h2>
-              <p class="text-xs text-[#4b5563] mt-0.5 font-mono">
+              <p class="text-xs text-[#9b9b9b] mt-0.5 font-mono">
                 <%= vehicle.vin %>
               </p>
             </div>
             <% if vehicle.telemetry_active %>
               <span class="app-badge app-badge-success">
-                <span class="h-1 w-1 rounded-full bg-[#16a34a]"></span>
+                <span class="h-1 w-1 rounded-full bg-green-500"></span>
                 Streaming
               </span>
             <% else %>
@@ -42,11 +42,11 @@
           <% if vehicle.battery_level %>
             <div class="mb-4">
               <div class="flex justify-between text-xs mb-2">
-                <span class="text-[#4b5563]">Battery</span>
-                <span class="font-medium text-[#111827]"><%= vehicle.battery_level.round %>%</span>
+                <span class="text-[#9b9b9b]">Battery</span>
+                <span class="font-medium text-white"><%= vehicle.battery_level.round %>%</span>
               </div>
-              <div class="w-full bg-black/10 rounded-full h-1">
-                <div class="<%= vehicle.battery_level > 20 ? 'bg-black' : 'bg-[#dc2626]' %> h-1 rounded-full"
+              <div class="w-full bg-[#313131] rounded-full h-1">
+                <div class="<%= vehicle.battery_level > 20 ? 'bg-[#c9f24d]' : 'bg-red-500' %> h-1 rounded-full"
                      style="width: <%= vehicle.battery_level.round %>%"></div>
               </div>
             </div>
