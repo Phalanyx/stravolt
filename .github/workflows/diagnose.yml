@@ -9,7 +9,9 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Add swap, rebuild assets, restart
+      - uses: actions/checkout@v4
+
+      - name: Recover with retries
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -17,57 +19,30 @@ jobs:
           set -u
           printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
-          timeout 780s ssh -i /tmp/deploy_key \
-            -o StrictHostKeyChecking=no \
-            -o UserKnownHostsFile=/dev/null \
-            -o ConnectTimeout=30 \
-            -o ServerAliveInterval=10 \
-            -o BatchMode=yes \
-            ubuntu@"$SSH_HOST" '
-              cd /home/ubuntu/stravolt || exit 1
 
-              echo "== swap =="
-              if ! sudo -n swapon --show 2>/dev/null | grep -q "/swapfile"; then
-                sudo -n fallocate -l 2G /swapfile 2>/dev/null || sudo -n dd if=/dev/zero of=/swapfile bs=1M count=2048
-                sudo -n chmod 600 /swapfile
-                sudo -n mkswap /swapfile >/dev/null
-                sudo -n swapon /swapfile
-                if ! grep -q "^/swapfile" /etc/fstab 2>/dev/null; then
-                  echo "/swapfile none swap sw 0 0" | sudo -n tee -a /etc/fstab >/dev/null
-                fi
-                echo "swap added"
-              else
-                echo "swap already present"
-              fi
-              free -m
+          for attempt in 1 2 3 4 5; do
+            echo "== SSH attempt $attempt =="
+            timeout 360s ssh -i /tmp/deploy_key \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=15 \
+              -o ServerAliveInterval=10 \
+              -o BatchMode=yes \
+              ubuntu@"$SSH_HOST" 'bash -s' < script/recover_production.sh
+            status=$?
 
-              echo "== stop stale builds =="
-              pkill -u ubuntu -f "npm ci" >/dev/null 2>&1 || true
-              pkill -u ubuntu -f "npm-cli.js ci" >/dev/null 2>&1 || true
-              pkill -u ubuntu -f "rspack" >/dev/null 2>&1 || true
-              sleep 1
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
 
-              echo "== npm ci =="
-              timeout 360s npm ci 2>&1 | tail -10
+            if [ "$status" -ne 255 ] && [ "$status" -ne 124 ]; then
+              echo "Recovery command failed with status $status" >&2
+              exit "$status"
+            fi
 
-              echo "== precompile =="
-              set -a
-              . ./.env
-              set +a
-              timeout 600s env RAILS_ENV=production bundle exec rails assets:precompile 2>&1 | tail -30
+            echo "SSH not available yet; retrying."
+            sleep 20
+          done
 
-              echo "== restart =="
-              sudo -n systemctl kill -s SIGKILL stravolt >/dev/null 2>&1 || true
-              sleep 2
-              sudo -n systemctl reset-failed stravolt >/dev/null 2>&1 || true
-              sudo -n systemctl start --no-block stravolt
-              sleep 10
-
-              echo "== health =="
-              curl -sS --max-time 10 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/up 2>&1 || true
-              echo "== landing =="
-              curl -sS --max-time 15 -o /tmp/landing.html -w "%{http_code}\n" http://127.0.0.1:3000/ 2>&1 || true
-              grep -o "Your Tesla, live." /tmp/landing.html | head -1 || true
-              echo "== packs =="
-              ls public/packs/js/generated/LandingPage* ssr-generated/server-bundle.js 2>&1 | head -5 || true
-            '
+          echo "Could not reach the host after 5 attempts." >&2
+          exit 1
