@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect stuck process
+      - name: Check sudo and database files
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -17,22 +17,24 @@ jobs:
           set -u
           printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
-          timeout 40s ssh -i /tmp/deploy_key \
+          timeout 50s ssh -i /tmp/deploy_key \
             -o StrictHostKeyChecking=no \
             -o UserKnownHostsFile=/dev/null \
             -o ConnectTimeout=10 \
             -o BatchMode=yes \
             ubuntu@"$SSH_HOST" '
-              echo "== status =="
-              timeout 10s systemctl status stravolt --no-pager -l 2>&1 | head -80 || true
-              echo "== journal =="
-              timeout 10s journalctl -u stravolt -n 100 --no-pager 2>&1 | tail -100 || true
-              echo "== processes =="
-              ps -eo pid,ppid,user,stat,wchan:32,etime,cmd | grep -E "rails|ruby|rake|bundle|sqlite" | grep -v grep || true
-              echo "== wchan =="
-              for p in $(pgrep -f "rails server" || true); do echo "pid $p"; cat /proc/$p/wchan 2>/dev/null; echo; done
-              echo "== fds =="
-              for p in $(pgrep -f "rails server" || true); do ls -l /proc/$p/fd 2>&1 | head -20; done
-              echo "== db files =="
-              ls -l db/*.sqlite3* storage/*.sqlite3* 2>/dev/null || true
+              echo "== who =="
+              whoami; id
+              echo "== sudo true =="
+              timeout 5s sudo -n true 2>&1; echo "exit=$?"
+              echo "== sudo id =="
+              timeout 5s sudo -n id 2>&1; echo "exit=$?"
+              echo "== db dir =="
+              ls -ld db storage 2>&1 || true
+              echo "== db as root =="
+              timeout 8s sudo -n ls -l db/ 2>&1 | head -30; echo "exit=$?"
+              echo "== stop =="
+              timeout 15s sudo -n systemctl stop stravolt 2>&1; echo "exit=$?"
+              echo "== processes after stop =="
+              ps -eo pid,ppid,user,stat,etime,cmd | grep -E "rails server|puma" | grep -v grep || true
             '
