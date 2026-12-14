@@ -1,4 +1,4 @@
-name: Diagnose production
+name: Recover production
 
 on:
   push:
@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  check:
+  recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect app directory
+      - name: Start service and verify
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -17,23 +17,26 @@ jobs:
           set -u
           printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
-          timeout 45s ssh -i /tmp/deploy_key \
+          timeout 50s ssh -i /tmp/deploy_key \
             -o StrictHostKeyChecking=no \
             -o UserKnownHostsFile=/dev/null \
             -o ConnectTimeout=10 \
             -o BatchMode=yes \
             ubuntu@"$SSH_HOST" '
               cd /home/ubuntu/stravolt || exit 1
-              pwd
-              git log --oneline -1
-              echo "== dirs =="
-              ls -ld db storage 2>&1 || true
-              echo "== db files =="
-              ls -l db/ 2>&1 | head -30 || true
-              echo "== env / key =="
-              ls -l .env config/master.key 2>&1 || true
-              echo "== service =="
+              echo "== start =="
+              timeout 10s sudo -n systemctl start --no-block stravolt 2>&1; echo "exit=$?"
+              sleep 10
+              echo "== active =="
               timeout 5s sudo -n systemctl is-active stravolt 2>&1 || true
-              echo "== processes =="
+              echo "== process =="
               ps -eo pid,user,stat,etime,cmd | grep -E "rails server|puma" | grep -v grep || true
+              echo "== port =="
+              ss -ltnp 2>/dev/null | grep 3000 || true
+              echo "== health =="
+              timeout 5s curl -sS --max-time 5 http://127.0.0.1:3000/up 2>&1 || true
+              echo "== landing =="
+              timeout 5s curl -sS --max-time 5 http://127.0.0.1:3000/ 2>&1 | grep -o "Your Tesla, live." | head -1 || true
+              echo "== app log =="
+              tail -40 log/production.log 2>&1 || true
             '
