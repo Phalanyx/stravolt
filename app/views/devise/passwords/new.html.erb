@@ -1,24 +1,26 @@
-<div class="max-w-sm mx-auto mt-16 px-4">
-  <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-8">
-    <h1 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-2">Reset password</h1>
-    <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">Enter your email and we'll send you reset instructions.</p>
+<% content_for :title, "Reset password | Stravolt" %>
+<div class="mx-auto w-full max-w-md px-4 py-16">
+  <p class="app-section-label">Account</p>
+  <h1 class="heading-4 mt-4">Reset your password.</h1>
+  <p class="body-3 mt-2 text-[#9b9b9b]">
+    Enter your email and we will send reset instructions.
+  </p>
 
+  <div class="app-card mt-8 p-6 sm:p-8">
     <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
-      <div class="space-y-4">
+      <div class="space-y-6">
         <div>
-          <%= f.label :email, class: "block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5" %>
-          <%= f.email_field :email, autofocus: true, autocomplete: "email",
-                class: "block w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2 text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 focus:border-transparent" %>
+          <%= f.label :email, class: "app-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "app-input" %>
         </div>
 
-        <%= f.submit "Send reset instructions",
-              class: "w-full px-4 py-2 rounded-lg text-sm font-semibold bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 transition-colors cursor-pointer" %>
+        <%= f.submit "Send reset instructions", class: "app-button app-button-primary w-full cursor-pointer" %>
       </div>
     <% end %>
 
-    <div class="mt-5 pt-5 border-t border-neutral-200 dark:border-neutral-800 space-y-2 text-center">
+    <div class="mt-6 border-t border-[#272727] pt-6">
       <%= render "devise/shared/links" %>
     </div>
   </div>

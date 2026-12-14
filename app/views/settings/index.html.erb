@@ -1,68 +1,72 @@
+<% content_for :title, "Settings | Stravolt" %>
 <div class="max-w-2xl mx-auto">
-  <h1 class="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-6">Settings</h1>
+  <h1 class="app-page-title mb-6">Settings</h1>
 
   <%# Account Information %>
-  <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4">
-    <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
-      <h2 class="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Account</h2>
+  <div class="bg-[#181818] rounded-2xl border border-[#272727] mb-4">
+    <div class="px-6 py-4 border-b border-[#272727]">
+      <h2 class="app-card-title">Account</h2>
     </div>
-    <div class="px-5 py-4">
-      <div class="flex justify-between items-center">
-        <span class="text-sm text-neutral-500 dark:text-neutral-400">Email</span>
-        <span class="text-sm font-medium text-neutral-900 dark:text-neutral-100"><%= current_user.email %></span>
+    <div class="px-6 py-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+          <p class="text-sm text-[#9b9b9b]">Email</p>
+          <p class="mt-1 truncate text-sm font-medium text-white"><%= current_user.email %></p>
+        </div>
+        <%= link_to "Edit account", edit_user_registration_path, class: "app-button app-button-secondary w-full sm:w-auto" %>
       </div>
     </div>
   </div>
 
-  <%# Partner Account Registration %>
-  <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4">
-    <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
-      <h2 class="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Partner Account</h2>
+  <%# Partner account Registration %>
+  <div class="bg-[#181818] rounded-2xl border border-[#272727] mb-4">
+    <div class="px-6 py-4 border-b border-[#272727]">
+      <h2 class="app-card-title">Partner account</h2>
     </div>
-    <div class="px-5 py-4">
-      <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4">
-        Before using the Tesla Fleet API, register your domain as a partner account. This is a one-time setup step.
+    <div class="px-6 py-4">
+      <p class="text-sm text-[#9b9b9b] mb-4">
+        Before using the Tesla Fleet API, register your domain as a partner account. This is a setup step you only do once.
       </p>
-      <%= button_to "Register Partner Account", tesla_partner_register_path, method: :post,
-            class: "inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 transition-colors" %>
+      <%= button_to "Register partner account", tesla_partner_register_path, method: :post,
+            class: "app-button app-button-primary" %>
     </div>
   </div>
 
-  <%# Tesla Connection %>
-  <div class="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800">
-    <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
-      <h2 class="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Tesla Connection</h2>
+  <%# Tesla connection %>
+  <div class="bg-[#181818] rounded-2xl border border-[#272727]">
+    <div class="px-6 py-4 border-b border-[#272727]">
+      <h2 class="app-card-title">Tesla connection</h2>
     </div>
-    <div class="px-5 py-5">
+    <div class="px-6 py-6">
       <% if current_user.tesla_connected? %>
         <div class="space-y-4">
           <%# Connection status %>
           <div class="flex items-center gap-2">
             <% if current_user.tesla_verified? %>
-              <span class="w-2 h-2 rounded-full bg-green-500"></span>
-              <span class="text-sm font-medium text-green-700 dark:text-green-400">Verified with Fleet API</span>
+              <span class="h-1 w-1 rounded-full bg-green-500"></span>
+              <span class="text-sm font-medium text-[#8ee38e]">Verified with Fleet API</span>
             <% elsif current_user.tesla_started? %>
-              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-              <span class="text-sm font-medium text-amber-700 dark:text-amber-400">OAuth Complete — Needs Fleet API Verification</span>
+              <span class="h-1 w-1 rounded-full bg-amber-500"></span>
+              <span class="text-sm font-medium text-[#f2c94c]">OAuth complete. Needs Fleet API verification.</span>
             <% end %>
           </div>
 
           <%# Details %>
           <div class="space-y-2 pt-1">
             <div class="flex justify-between">
-              <span class="text-sm text-neutral-500 dark:text-neutral-400">Status</span>
+              <span class="text-sm text-[#9b9b9b]">Status</span>
               <% if current_user.tesla_verified? %>
-                <span class="text-sm text-green-700 dark:text-green-400">Ready to use Fleet API</span>
+                <span class="text-sm text-[#8ee38e]">Ready to use Fleet API</span>
               <% elsif current_user.tesla_started? %>
-                <span class="text-sm text-amber-700 dark:text-amber-400">Needs verification</span>
+                <span class="text-sm text-[#f2c94c]">Needs verification</span>
               <% end %>
             </div>
             <div class="flex justify-between">
-              <span class="text-sm text-neutral-500 dark:text-neutral-400">Token</span>
+              <span class="text-sm text-[#9b9b9b]">Token</span>
               <% if current_user.valid_access_token? %>
-                <span class="text-sm text-green-700 dark:text-green-400">Valid (expires in <%= time_ago_in_words(current_user.token_expires_at) %>)</span>
+                <span class="text-sm text-[#8ee38e]">Valid (expires in <%= time_ago_in_words(current_user.token_expires_at) %>)</span>
               <% else %>
-                <span class="text-sm text-amber-700 dark:text-amber-400">Expired — needs refresh</span>
+                <span class="text-sm text-[#f2c94c]">Expired. Needs refresh.</span>
               <% end %>
             </div>
           </div>
@@ -71,25 +75,25 @@
           <div class="flex gap-2 pt-1">
             <% if current_user.tesla_started? %>
               <%= button_to "Verify with Fleet API", tesla_refresh_fleet_token_path,
-                    class: "inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 transition-colors" %>
+                    class: "app-button app-button-primary" %>
             <% end %>
 
             <div data-controller="modal">
               <button data-action="click->modal#open"
-                      class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-red-600 text-white hover:bg-red-700 transition-colors">
+                      class="app-button app-button-danger">
                 Disconnect Tesla
               </button>
-              <dialog class="modal rounded-xl p-0" data-modal-target="dialog" data-action="click->modal#backdropClose">
-                <div class="bg-white dark:bg-neutral-900 rounded-xl p-6 w-full max-w-sm">
-                  <h3 class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-2">Disconnect Tesla?</h3>
-                  <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-5">This will remove your Tesla account connection. You can reconnect at any time.</p>
+              <dialog class="modal rounded-2xl p-0" data-modal-target="dialog" data-action="click->modal#backdropClose">
+                <div class="bg-[#181818] rounded-2xl p-6 w-full max-w-sm">
+                  <h3 class="app-card-title mb-2">Disconnect Tesla?</h3>
+                  <p class="text-sm text-[#9b9b9b] mb-6">This will remove your Tesla account connection. You can reconnect at any time.</p>
                   <div class="flex gap-2 justify-end">
                     <button data-action="click->modal#close"
-                            class="px-3 py-1.5 rounded-lg text-sm font-medium border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
+                            class="app-button app-button-secondary">
                       Cancel
                     </button>
                     <%= button_to "Disconnect", tesla_disconnect_path, method: :delete,
-                          class: "px-3 py-1.5 rounded-lg text-sm font-medium bg-red-600 text-white hover:bg-red-700 transition-colors" %>
+                          class: "app-button app-button-danger" %>
                   </div>
                 </div>
               </dialog>
@@ -100,14 +104,14 @@
       <% else %>
         <div class="space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-neutral-300 dark:bg-neutral-600"></span>
-            <span class="text-sm font-medium text-neutral-600 dark:text-neutral-400">Not Connected</span>
+            <span class="h-1 w-1 rounded-full bg-[#6f6f6f]"></span>
+            <span class="text-sm font-medium text-[#9b9b9b]">Not connected</span>
           </div>
-          <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          <p class="text-sm text-[#9b9b9b]">
             Connect your Tesla account to access vehicle data and remote commands.
           </p>
-          <%= button_to "Connect Tesla Account", "/auth/tesla",
-                class: "inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 transition-colors",
+          <%= button_to "Connect Tesla account", "/auth/tesla",
+                class: "app-button app-button-primary",
                 method: :post,
                 data: { turbo: false } %>
         </div>

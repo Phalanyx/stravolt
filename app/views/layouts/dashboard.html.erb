@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Stravolt" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Stravolt">
+    <meta name="theme-color" content="#000000">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -13,20 +14,15 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="preload" href="<%= asset_path("manrope-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
 
+    <%= render "shared/manrope" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "landing", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "app", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
-    <%# Prevent dark mode flash — runs before paint %>
-    <script>
-      (function() {
-        var theme = localStorage.getItem('theme') || 'light';
-        if (theme === 'dark') document.documentElement.classList.add('dark');
-      })();
-    </script>
-
-    <%# Google Maps API %>
-    <% if ENV['GOOGLE_MAPS_KEY'].present? %>
+    <% if ENV["GOOGLE_MAPS_KEY"].present? %>
       <script>
         (function() {
           const script = document.createElement('script');
@@ -42,11 +38,11 @@
     <% end %>
   </head>
 
-  <body class="bg-white dark:bg-neutral-950 antialiased">
-    <%# Toast container %>
+  <body class="landing-root flex h-screen overflow-hidden">
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <%= render "shared/toast_container" %>
 
-    <%# Flash to toast %>
     <% if flash[:toast].present? %>
       <% toast_data = flash[:toast].is_a?(Hash) ? flash[:toast].with_indifferent_access : {} %>
       <script>
@@ -73,126 +69,121 @@
       </script>
     <% end %>
 
-    <div data-controller="sidebar" class="flex h-screen overflow-hidden">
-
-      <%# Desktop sidebar — <details> manages open/collapsed state %>
+    <div data-controller="sidebar" class="flex h-screen w-full overflow-hidden">
       <details data-sidebar-target="desktopSidebar"
-               class="hidden md:flex flex-col h-full bg-white dark:bg-neutral-950 border-r border-neutral-200 dark:border-neutral-800 overflow-hidden">
+               class="hidden h-full flex-col overflow-hidden border-r border-[#272727] bg-black md:flex">
         <summary class="list-none"></summary>
-        <div data-sidebar-target="desktopContent" class="flex flex-col h-full w-64 min-w-[256px]"></div>
+        <div data-sidebar-target="desktopContent" class="flex h-full w-64 min-w-[256px] flex-col"></div>
       </details>
 
-      <%# Mobile sidebar overlay — hidden until toggled %>
-      <div data-sidebar-target="mobileSidebar" class="hidden fixed inset-0 z-[60] md:hidden">
+      <div data-sidebar-target="mobileSidebar" class="fixed inset-0 z-[60] hidden md:hidden">
         <div data-sidebar-target="mobileBackdrop"
-             class="absolute inset-0 bg-black/50"
-             style="opacity: 0; transition: opacity 300ms ease;"></div>
+             class="app-sidebar-backdrop absolute inset-0 bg-black/70"
+             style="opacity: 0;"></div>
         <div data-sidebar-target="mobilePanel"
-             class="absolute top-0 left-0 bottom-0 w-72 flex flex-col bg-white dark:bg-neutral-950 shadow-xl"
-             style="transform: translateX(-100%); transition: transform 300ms ease;">
-          <div data-sidebar-target="sharedContent" class="flex flex-col h-full"></div>
+             class="app-sidebar-panel absolute inset-y-0 left-0 flex w-72 flex-col border-r border-[#272727] bg-black"
+             style="transform: translateX(-100%);">
+          <div data-sidebar-target="sharedContent" class="flex h-full flex-col"></div>
         </div>
       </div>
 
-      <%# Nav content template — cloned by sidebar controller into desktop & mobile %>
       <template data-sidebar-target="contentTemplate">
-        <nav class="flex flex-col h-full">
-          <%# Sidebar header with logo and collapse button %>
-          <div class="flex items-center justify-between px-4 h-14 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-            <span class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 tracking-tight">Stravolt</span>
+        <nav class="flex h-full flex-col" aria-label="Dashboard">
+          <div class="flex h-16 shrink-0 items-center justify-between border-b border-[#272727] px-4">
+            <%= link_to root_path, class: "inline-flex items-center gap-2 rounded-lg text-white", aria: { label: "Stravolt home" } do %>
+              <span class="flex h-6 w-6 items-center justify-center rounded-md border border-[#313131] bg-[#181818] text-[#c9f24d]">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17Z"/>
+                </svg>
+              </span>
+              <span class="title-2">Stravolt</span>
+            <% end %>
             <button data-action="click->sidebar#close"
-                    class="cursor-w-resize p-1.5 rounded-md text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    class="inline-flex h-8 w-8 cursor-w-resize items-center justify-center rounded-lg text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#181818] hover:text-white"
                     aria-label="Collapse sidebar">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
           </div>
 
-          <%# Nav links %>
-          <div class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
+          <div class="flex-1 space-y-1 overflow-y-auto px-3 py-4">
             <a href="<%= dashboard_path %>"
-               class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors <%= current_page?(dashboard_path) ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100' %>">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+               class="app-nav-link <%= current_page?(dashboard_path) ? 'app-nav-link-active' : '' %>">
+              <span class="app-nav-dot" aria-hidden="true"></span>
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
               </svg>
               Dashboard
             </a>
 
             <a href="<%= vehicles_path %>"
-               class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors <%= current_page?(vehicles_path) || request.path.start_with?('/vehicles') ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100' %>">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+               class="app-nav-link <%= current_page?(vehicles_path) || request.path.start_with?('/vehicles') ? 'app-nav-link-active' : '' %>">
+              <span class="app-nav-dot" aria-hidden="true"></span>
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 17H3a2 2 0 01-2-2V9a2 2 0 012-2h2m14 10h2a2 2 0 002-2V9a2 2 0 00-2-2h-2m-9 8h6m-8-4h10M7 7l2-4h6l2 4"/>
               </svg>
               Vehicles
             </a>
 
             <a href="<%= settings_path %>"
-               class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors <%= current_page?(settings_path) ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100' %>">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+               class="app-nav-link <%= current_page?(settings_path) || request.path.start_with?('/users/edit') ? 'app-nav-link-active' : '' %>">
+              <span class="app-nav-dot" aria-hidden="true"></span>
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
               </svg>
               Settings
             </a>
           </div>
 
-          <%# Bottom: dark mode toggle + user info %>
-          <div class="px-3 py-3 border-t border-neutral-200 dark:border-neutral-800 shrink-0 space-y-0.5">
-            <%# Dark mode toggle %>
-            <button data-controller="dark-mode"
-                    data-action="click->dark-mode#toggle"
-                    class="flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
-              <%# Sun icon — shown in dark mode %>
-              <svg class="hidden dark:block w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          <div class="shrink-0 space-y-2 border-t border-[#272727] px-3 py-4">
+            <a href="<%= root_path %>" class="app-nav-link">
+              <span class="app-nav-dot" aria-hidden="true"></span>
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/>
               </svg>
-              <%# Moon icon — shown in light mode %>
-              <svg class="dark:hidden w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-              </svg>
-              <span class="hidden dark:inline">Light mode</span>
-              <span class="dark:hidden">Dark mode</span>
-            </button>
+              Back to site
+            </a>
 
-            <%# User info + sign out %>
             <div class="px-3 py-2">
-              <p class="text-xs text-neutral-500 dark:text-neutral-400 truncate"><%= current_user&.email %></p>
+              <p class="caption-5 truncate text-[#6f6f6f]"><%= current_user&.email %></p>
               <%= button_to "Sign out", destroy_user_session_path, method: :delete,
-                    class: "mt-1.5 text-xs text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" %>
+                    class: "mt-2 caption-2 text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
             </div>
           </div>
         </nav>
       </template>
 
-      <%# Main content area %>
-      <div class="flex flex-col flex-1 min-w-0 overflow-hidden">
-
-        <%# Top bar: mobile hamburger + desktop sidebar-open button %>
-        <header class="flex items-center gap-3 px-4 h-14 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shrink-0">
-          <%# Mobile: open mobile sidebar %>
+      <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <header class="flex h-16 shrink-0 items-center gap-2 border-b border-[#272727] bg-black px-4 sm:px-6">
           <button data-action="click->sidebar#openMobile"
-                  class="md:hidden p-1.5 rounded-md text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#181818] hover:text-white md:hidden"
                   aria-label="Open navigation">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
             </svg>
           </button>
 
-          <%# Desktop: toggle sidebar (always visible) %>
           <button data-action="click->sidebar#toggle"
-                  class="hidden md:flex p-1.5 rounded-md text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                  class="hidden h-8 w-8 items-center justify-center rounded-lg text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#181818] hover:text-white md:inline-flex"
                   aria-label="Toggle sidebar">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
             </svg>
           </button>
 
-          <%# Logo shown on mobile %>
-          <span class="md:hidden text-sm font-semibold text-neutral-900 dark:text-neutral-100">Stravolt</span>
+          <span class="title-2 md:hidden">Stravolt</span>
+
+          <div class="ml-auto flex items-center gap-3">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[#313131] bg-[#1f1f1f] caption-3 text-[#c9f24d]">
+              <%= current_user&.email&.first&.upcase %>
+            </span>
+            <span class="caption-5 hidden max-w-[180px] truncate text-[#6f6f6f] sm:inline"><%= current_user&.email %></span>
+          </div>
         </header>
 
-        <main class="flex-1 overflow-auto bg-neutral-50 dark:bg-neutral-950">
-          <div class="px-4 md:px-6 py-6">
+        <main id="main" class="flex-1 overflow-auto bg-black">
+          <div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 md:py-8">
             <%= yield %>
           </div>
         </main>

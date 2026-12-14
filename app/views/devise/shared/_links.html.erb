@@ -1,23 +1,36 @@
-<%- if controller_name != 'sessions' %>
-  <p><%= link_to "Log in", new_session_path(resource_name), class: "text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" %></p>
-<% end %>
-
-<%- if devise_mapping.registerable? && controller_name != 'registrations' %>
-  <p><%= link_to "Sign up", new_registration_path(resource_name), class: "text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" %></p>
-<% end %>
-
-<%# password reset disabled (recoverable module commented out) %>
-
-<%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-  <p><%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name), class: "text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" %></p>
-<% end %>
-
-<%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-  <p><%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors" %></p>
-<% end %>
-
-<%- if devise_mapping.omniauthable? %>
-  <%- resource_class.omniauth_providers.each do |provider| %>
-    <p><%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}", omniauth_authorize_path(resource_name, provider), data: { turbo: false } %></p>
+<div class="grid gap-2 text-center">
+  <% if controller_name != "sessions" %>
+    <p class="body-5 text-[#9b9b9b]">
+      Already have an account?
+      <%= link_to "Sign in", new_session_path(resource_name), class: "text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#c9f24d]" %>
+    </p>
   <% end %>
-<% end %>
+
+  <% if devise_mapping.registerable? && controller_name != "registrations" %>
+    <p class="body-5 text-[#9b9b9b]">
+      Need an account?
+      <%= link_to "Create one", new_registration_path(resource_name), class: "text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#c9f24d]" %>
+    </p>
+  <% end %>
+
+  <% if devise_mapping.confirmable? && controller_name != "confirmations" %>
+    <p class="body-6">
+      <%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name), class: "text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
+    </p>
+  <% end %>
+
+  <% if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != "unlocks" %>
+    <p class="body-6">
+      <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
+    </p>
+  <% end %>
+
+  <% if devise_mapping.omniauthable? %>
+    <% resource_class.omniauth_providers.each do |provider| %>
+      <%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}",
+            omniauth_authorize_path(resource_name, provider),
+            data: { turbo: false },
+            class: "app-button app-button-secondary w-full" %>
+    <% end %>
+  <% end %>
+</div>

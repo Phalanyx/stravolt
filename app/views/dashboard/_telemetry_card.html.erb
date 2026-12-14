@@ -1,0 +1,33 @@
+<div class="bg-[#181818] rounded-2xl border border-[#272727] p-6">
+  <h2 class="app-section-label mb-4">Telemetry</h2>
+
+  <div class="space-y-3">
+    <div class="flex items-center justify-between">
+      <span class="text-sm text-[#9b9b9b]">Status</span>
+      <% if vehicle.telemetry_active %>
+        <span class="app-badge app-badge-success">
+          <span class="h-1 w-1 rounded-full bg-green-500"></span>
+          Streaming
+        </span>
+      <% else %>
+        <span class="app-badge app-badge-neutral">Inactive</span>
+      <% end %>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="text-sm text-[#9b9b9b]">Configured</span>
+      <span class="text-sm font-medium text-white">
+        <%= vehicle.telemetry_configured_at ? "#{time_ago_in_words(vehicle.telemetry_configured_at)} ago" : "Not configured" %>
+      </span>
+    </div>
+
+    <div class="flex justify-between">
+      <span class="text-sm text-[#9b9b9b]">Vehicle</span>
+      <span class="max-w-[160px] truncate text-sm font-medium text-white"><%= vehicle.display_name || "Tesla" %></span>
+    </div>
+  </div>
+
+  <div class="mt-4 border-t border-[#272727] pt-4">
+    <%= link_to "Manage vehicle", vehicle_path(vehicle), class: "app-button app-button-secondary w-full" %>
+  </div>
+</div>
