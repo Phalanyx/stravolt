@@ -21,10 +21,22 @@ jobs:
 
             cd /home/ubuntu/stravolt
 
+            # The server has its own encrypted credentials file. Preserve it
+            # across the checkout; the repository copy is a different key.
+            if [ -f config/credentials.yml.enc ]; then
+              cp -p config/credentials.yml.enc /tmp/stravolt-credentials.enc
+              chmod 600 /tmp/stravolt-credentials.enc
+            fi
+
             # Keep server-local edits out of the way without losing them.
             git stash push -m "pre-deploy $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
             git fetch origin main
             git reset --hard origin/main
+
+            if [ -f /tmp/stravolt-credentials.enc ]; then
+              cp -p /tmp/stravolt-credentials.enc config/credentials.yml.enc
+              chmod 600 config/credentials.yml.enc
+            fi
 
             # Recover .env if an earlier deploy stashed it as an untracked file.
             if [ ! -f .env ]; then
@@ -70,13 +82,18 @@ jobs:
             rm -rf public/assets public/packs ssr-generated
             RAILS_ENV=production bundle exec rails db:migrate
             RAILS_ENV=production bundle exec rails assets:precompile
-            sudo systemctl restart stravolt
+
+            # Force a clean start; a stuck app should not make the deploy hang.
+            sudo systemctl kill -s SIGKILL stravolt >/dev/null 2>&1 || true
+            sleep 2
+            sudo systemctl reset-failed stravolt >/dev/null 2>&1 || true
+            sudo systemctl start --no-block stravolt
 
             # Do not report success unless the new landing page is live.
             for _ in $(seq 1 10); do
-              if curl -fsS http://127.0.0.1:3000/up >/dev/null 2>&1; then
+              if curl -fsS --max-time 5 http://127.0.0.1:3000/up >/dev/null 2>&1; then
                 break
               fi
               sleep 2
             done
-            curl -fsS http://127.0.0.1:3000/ | grep -q "Your Tesla, live."
+            curl -fsS --max-time 10 http://127.0.0.1:3000/ | grep -q "Your Tesla, live."
