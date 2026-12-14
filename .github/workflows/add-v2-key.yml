@@ -1,0 +1,47 @@
+name: Add v2 SSH key
+
+on:
+  push:
+    branches: [v2/setup-ssh]
+  workflow_dispatch:
+
+jobs:
+  add-key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add public key to the server
+        env:
+          SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
+          SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
+          PUBLIC_KEY: ${{ vars.STRAVOLT_V2_PUBLIC_KEY }}
+        run: |
+          set -u
+          printf '%s\n' "$SSH_KEY" > /tmp/deploy_key
+          chmod 600 /tmp/deploy_key
+
+          for attempt in $(seq 1 20); do
+            echo "== attempt $attempt =="
+            if timeout 120s ssh -i /tmp/deploy_key \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=15 \
+              -o BatchMode=yes \
+              ubuntu@"$SSH_HOST" "PUBLIC_KEY='$PUBLIC_KEY' bash -s" < script/add_v2_key.sh; then
+              exit 0
+            else
+              status=$?
+            fi
+
+            if [ "$status" -ne 255 ] && [ "$status" -ne 124 ]; then
+              echo "Key setup failed with status $status" >&2
+              exit "$status"
+            fi
+
+            sleep 30
+          done
+
+          echo "Could not reach the host to add the key." >&2
+          exit 1
