@@ -128,6 +128,26 @@ set_secret_from_base64() {
   echo "set $name"
 }
 
+set_secret_from_tar() {
+  local name="$1"
+  local base="$2"
+  local dir="$3"
+
+  if ! "${SSH[@]}" "test -d '$base/$dir'"; then
+    missing "$name" "$base/$dir"
+    return 0
+  fi
+
+  if [ "$DRY_RUN" -eq 1 ]; then
+    echo "dry-run: $name <- base64(tar $base/$dir)"
+    return 0
+  fi
+
+  "${SSH[@]}" "tar -C '$base' -czf - '$dir' | base64 -w0" > "$TMP_DIR/value"
+  gh "${GH_SECRET_ARGS[@]}" "$name" < "$TMP_DIR/value"
+  echo "set $name"
+}
+
 set_secret_from_env() {
   local name="$1"
   local value="$2"
@@ -158,6 +178,10 @@ set_secret_from_file FLEET_TELEMETRY_TLS_KEY "/home/ubuntu/certs/tls-key.pem"
 set_secret_from_file TESLA_PROXY_TLS_CERT "$REMOTE_APP/vehicle-command/config/tls-cert.pem"
 set_secret_from_file TESLA_PROXY_TLS_KEY "$REMOTE_APP/vehicle-command/config/tls-key.pem"
 set_secret_from_file TESLA_PROXY_FLEET_KEY "$REMOTE_APP/vehicle-command/config/fleet-key.pem"
+
+# Complete archives, useful when the individual filenames differ.
+set_secret_from_tar FLEET_CERTS_TAR_B64 "/home/ubuntu" "certs"
+set_secret_from_tar TESLA_PROXY_CONFIG_TAR_B64 "$REMOTE_APP" "vehicle-command/config"
 
 if ! "${SSH[@]}" "test -f '$REMOTE_APP/.env'"; then
   missing "ENV_FILE" "$REMOTE_APP/.env"
