@@ -22,14 +22,17 @@ jobs:
 
           for attempt in 1 2 3 4 5; do
             echo "== SSH attempt $attempt =="
-            timeout 360s ssh -i /tmp/deploy_key \
+            if timeout 360s ssh -i /tmp/deploy_key \
               -o StrictHostKeyChecking=no \
               -o UserKnownHostsFile=/dev/null \
               -o ConnectTimeout=15 \
               -o ServerAliveInterval=10 \
               -o BatchMode=yes \
-              ubuntu@"$SSH_HOST" 'bash -s' < script/recover_production.sh
-            status=$?
+              ubuntu@"$SSH_HOST" 'bash -s' < script/recover_production.sh; then
+              exit 0
+            else
+              status=$?
+            fi
 
             if [ "$status" -eq 0 ]; then
               exit 0
