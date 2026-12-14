@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect service state
+      - name: Inspect stuck process
         env:
           SSH_KEY: ${{ secrets.ORACLE_CLOUD_SSH_KEY }}
           SSH_HOST: ${{ secrets.ORACLE_CLOUD_HOST }}
@@ -22,17 +22,17 @@ jobs:
             -o UserKnownHostsFile=/dev/null \
             -o ConnectTimeout=10 \
             -o BatchMode=yes \
-            -o ServerAliveInterval=5 \
-            -o ServerAliveCountMax=2 \
             ubuntu@"$SSH_HOST" '
               echo "== status =="
-              timeout 10s sudo -n systemctl status stravolt --no-pager -l 2>&1 | head -70 || true
+              timeout 10s systemctl status stravolt --no-pager -l 2>&1 | head -80 || true
               echo "== journal =="
-              timeout 10s sudo -n journalctl -u stravolt -n 100 --no-pager 2>&1 | tail -100 || true
+              timeout 10s journalctl -u stravolt -n 100 --no-pager 2>&1 | tail -100 || true
               echo "== processes =="
-              ps aux | grep -E "puma|rails|ruby" | grep -v grep || true
-              echo "== port =="
-              ss -ltnp 2>/dev/null | grep 3000 || true
-              echo "== local health =="
-              timeout 5s curl -sS --max-time 5 http://127.0.0.1:3000/up 2>&1 || true
+              ps -eo pid,ppid,user,stat,wchan:32,etime,cmd | grep -E "rails|ruby|rake|bundle|sqlite" | grep -v grep || true
+              echo "== wchan =="
+              for p in $(pgrep -f "rails server" || true); do echo "pid $p"; cat /proc/$p/wchan 2>/dev/null; echo; done
+              echo "== fds =="
+              for p in $(pgrep -f "rails server" || true); do ls -l /proc/$p/fd 2>&1 | head -20; done
+              echo "== db files =="
+              ls -l db/*.sqlite3* storage/*.sqlite3* 2>/dev/null || true
             '
