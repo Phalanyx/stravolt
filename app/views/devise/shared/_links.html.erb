@@ -1,27 +1,27 @@
 <div class="grid gap-2 text-center">
   <% if controller_name != "sessions" %>
-    <p class="body-5 text-[#9b9b9b]">
+    <p class="body-5 text-[#4b5563]">
       Already have an account?
-      <%= link_to "Sign in", new_session_path(resource_name), class: "text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#c9f24d]" %>
+      <%= link_to "Sign in", new_session_path(resource_name), class: "text-[#111827] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-black" %>
     </p>
   <% end %>
 
   <% if devise_mapping.registerable? && controller_name != "registrations" %>
-    <p class="body-5 text-[#9b9b9b]">
+    <p class="body-5 text-[#4b5563]">
       Need an account?
-      <%= link_to "Create one", new_registration_path(resource_name), class: "text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#c9f24d]" %>
+      <%= link_to "Create one", new_registration_path(resource_name), class: "text-[#111827] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-black" %>
     </p>
   <% end %>
 
   <% if devise_mapping.confirmable? && controller_name != "confirmations" %>
     <p class="body-6">
-      <%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name), class: "text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
+      <%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name), class: "text-[#4b5563] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#111827]" %>
     </p>
   <% end %>
 
   <% if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != "unlocks" %>
     <p class="body-6">
-      <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "text-[#9b9b9b] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white" %>
+      <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "text-[#4b5563] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#111827]" %>
     </p>
   <% end %>
 

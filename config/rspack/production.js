@@ -3,8 +3,16 @@
 
 const serverClientOrBoth = require('./ServerClientOrBoth');
 
-const productionEnvOnly = (_clientWebpackConfig, _serverWebpackConfig) => {
-  // place any code here that is for production only
+const productionEnvOnly = (clientWebpackConfig, serverWebpackConfig) => {
+  // Source maps are development output. Production deploys do not need them.
+  clientWebpackConfig.devtool = false;
+
+  // The SSR bundle runs in Node and is never downloaded by a browser, so its
+  // size is not a web performance signal. Keep the warning off; the bundle is
+  // intentionally unminified so server stack traces stay readable.
+  if (serverWebpackConfig) {
+    serverWebpackConfig.performance = { hints: false };
+  }
 };
 
 module.exports = serverClientOrBoth(productionEnvOnly);

@@ -51,6 +51,9 @@ const configureServer = () => {
   serverWebpackConfig.optimization = {
     minimize: false,
   };
+
+  // Server bundles are not served to browsers; do not emit asset-size warnings.
+  serverWebpackConfig.performance = { hints: false };
   serverWebpackConfig.plugins.unshift(new bundler.optimize.LimitChunkCountPlugin({ maxChunks: 1 }));
 
   // Custom output for the server-bundle

@@ -100,7 +100,7 @@ export default class extends Controller {
 
     this.tooltipElement = document.createElement("div");
     this.tooltipElement.className =
-      "tooltip-content pointer-events-none wrap-break-word shadow-sm border rounded-lg border-white/10 absolute bg-[#333333] text-white py-1 px-2 z-[1000]";
+      "tooltip-content pointer-events-none wrap-break-word border rounded-lg border-black absolute bg-white text-[#111827] py-1 px-2 z-[1000]";
 
     const sizeClasses = {
       small: "text-xs",
@@ -134,7 +134,7 @@ export default class extends Controller {
       this.arrowContainer.className = "absolute z-[1000]";
 
       this.arrowElement = document.createElement("div");
-      this.arrowElement.className = "tooltip-arrow-element bg-[#333333] w-2 h-2 border-white/10";
+      this.arrowElement.className = "tooltip-arrow-element bg-white w-2 h-2 border-black";
       this.arrowElement.style.transform = "rotate(45deg)";
 
       this.arrowContainer.appendChild(this.arrowElement);

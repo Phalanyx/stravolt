@@ -3,8 +3,11 @@
 
 const serverClientOrBoth = require('./ServerClientOrBoth')
 
-const testOnly = (_clientWebpackConfig, _serverWebpackConfig) => {
-  // place any code here that is for test only
+const testOnly = (clientWebpackConfig, serverWebpackConfig) => {
+  // Keep the mode-derived nodeEnv aligned with NODE_ENV=test.
+  clientWebpackConfig.optimization.nodeEnv = "test";
+  serverWebpackConfig.optimization.nodeEnv = "test";
+  serverWebpackConfig.performance = { hints: false };
 }
 
 module.exports = serverClientOrBoth(testOnly)

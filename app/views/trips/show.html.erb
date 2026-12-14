@@ -3,7 +3,7 @@
   <div class="flex flex-col gap-4 mb-6 sm:flex-row sm:items-start sm:justify-between">
     <div>
       <h1 class="app-page-title">Trip detail</h1>
-      <p class="text-sm text-[#9b9b9b] mt-0.5">
+      <p class="text-sm text-[#4b5563] mt-0.5">
         <%= @vehicle.display_name || 'Tesla' %> · <%= @trip.started_at.strftime("%b %-d, %Y %H:%M") %>
       </p>
     </div>
@@ -13,23 +13,23 @@
 
   <%# Stat cards %>
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+    <div class="bg-white rounded-lg border border-black p-4">
       <p class="app-section-label mb-1">Duration</p>
       <p class="app-value"><%= @trip.duration_formatted || 'N/A' %></p>
     </div>
-    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+    <div class="bg-white rounded-lg border border-black p-4">
       <p class="app-section-label mb-1">Distance</p>
       <p class="app-value">
         <%= @trip.distance_km.present? ? ("%.2f km" % @trip.distance_km) : 'N/A' %>
       </p>
     </div>
-    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+    <div class="bg-white rounded-lg border border-black p-4">
       <p class="app-section-label mb-1">Avg speed</p>
       <p class="app-value">
         <%= @trip.avg_speed_kmh.present? ? ("%.1f km/h" % @trip.avg_speed_kmh) : 'N/A' %>
       </p>
     </div>
-    <div class="bg-[#181818] rounded-2xl border border-[#272727] p-4">
+    <div class="bg-white rounded-lg border border-black p-4">
       <p class="app-section-label mb-1">Battery used</p>
       <p class="app-value">
         <%= @trip.battery_consumed_percent.present? ? ("%.1f%%" % @trip.battery_consumed_percent) : 'N/A' %>
@@ -38,39 +38,39 @@
   </div>
 
   <%# Intervals table %>
-  <div class="bg-[#181818] rounded-2xl border border-[#272727] overflow-hidden">
-    <div class="px-6 py-4 border-b border-[#272727]">
+  <div class="bg-white rounded-lg border border-black overflow-hidden">
+    <div class="px-6 py-4 border-b border-black">
       <h2 class="app-section-label">
         Intervals (<%= @intervals.count %>)
       </h2>
     </div>
     <% if @intervals.any? %>
-      <div class="overflow-x-auto"><table class="app-table-intervals min-w-full divide-y divide-[#272727]">
-        <thead class="bg-[#131209]">
+      <div class="overflow-x-auto"><table class="app-table-intervals min-w-full divide-y divide-black/10">
+        <thead class="bg-black/[0.03]">
           <tr>
-            <th class="px-6 py-3 text-left app-section-label">Time</th>
-            <th class="px-6 py-3 text-left app-section-label">Lat / lon</th>
-            <th class="px-6 py-3 text-left app-section-label">Speed</th>
-            <th class="px-6 py-3 text-left app-section-label">Battery %</th>
-            <th class="px-6 py-3 text-left app-section-label">Gear</th>
+            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Time</th>
+            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Lat / lon</th>
+            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Speed</th>
+            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Battery %</th>
+            <th class="px-3 py-3 sm:px-6 text-left app-section-label">Gear</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-[#272727]">
+        <tbody class="divide-y divide-black/10">
           <% @intervals.each do |interval| %>
-            <tr class="hover:bg-[#131209] transition-colors">
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-white">
+            <tr class="hover:bg-black/[0.03] transition-colors">
+              <td class="px-3 py-3 sm:px-6 whitespace-nowrap text-sm text-[#111827]">
                 <%= interval.recorded_at.strftime("%H:%M:%S") %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-xs text-[#9b9b9b] font-mono">
+              <td class="px-3 py-3 sm:px-6 whitespace-nowrap text-xs text-[#4b5563] font-mono">
                 <%= "%.5f, %.5f" % [interval.latitude, interval.longitude] %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-[#9b9b9b]">
+              <td class="px-3 py-3 sm:px-6 whitespace-nowrap text-sm text-[#4b5563]">
                 <%= "%.1f km/h" % interval.speed_kmh %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-[#9b9b9b]">
+              <td class="px-3 py-3 sm:px-6 whitespace-nowrap text-sm text-[#4b5563]">
                 <%= interval.battery_percent.present? ? "#{interval.battery_percent}%" : 'N/A' %>
               </td>
-              <td class="px-6 py-3 whitespace-nowrap text-sm text-[#9b9b9b]">
+              <td class="px-3 py-3 sm:px-6 whitespace-nowrap text-sm text-[#4b5563]">
                 <%= interval.gear || 'N/A' %>
               </td>
             </tr>
@@ -79,7 +79,7 @@
       </table></div>
     <% else %>
       <div class="p-12 text-center">
-        <p class="text-sm text-[#9b9b9b]">No intervals recorded for this trip.</p>
+        <p class="text-sm text-[#4b5563]">No intervals recorded for this trip.</p>
       </div>
     <% end %>
   </div>
